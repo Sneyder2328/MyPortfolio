@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy – Frontline 1917</title>
+<style>
+:root { --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --link:#0b57d0; --box:#f3f6fb; --line:#d8dee4; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111418; --fg:#e6e8eb; --muted:#9aa4af; --link:#8ab4f8; --box:#1b2129; --line:#2d333b; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+h1 { font-size:1.6rem; line-height:1.3; margin:0 0 4px; }
+h2 { font-size:1.1rem; margin:28px 0 8px; }
+.meta { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+.summary { background:var(--box); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:16px 0 8px; }
+.summary ul { margin:8px 0 0; }
+a { color:var(--link); overflow-wrap:anywhere; }
+li { margin:4px 0; }
+section + section { border-top:1px solid var(--line); margin-top:48px; padding-top:32px; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; margin:8px 0; }
+th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--line); }
+th { background:var(--box); }
+.lang { margin:0 0 20px; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<section id="en" lang="en">
+<p class="lang"><a href="#es">Leer en español</a></p>
+<h1>Privacy policy – Frontline 1917</h1>
+<p class="meta">Last updated: December 10, 2026</p>
+
+<p>This policy explains what the game Frontline 1917 (“the game”) keeps on your device, what it sends to our game server and what we do with it. It covers the game on Android and in a web browser. The game is developed and published by Sneyder Angulo (Twismart) (“we”, “us”), who is the data controller and can be reached at <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
+
+<div class="summary"><strong>In short</strong>
+<ul>
+  <li>There are no accounts and no sign-in. We never ask for your name, e-mail address, phone number, contacts, photos or location.</li>
+  <li>The game has no ads, no in-app purchases and no third-party analytics or advertising code. It does not use the advertising ID.</li>
+  <li>For leaderboards and online duels the game makes up a random player ID on your device. It is not derived from your device, your Google account or anything about you.</li>
+  <li>Gameplay statistics, not linked to your player ID, are sent unless you turn them off in Settings.</li>
+  <li>We do not sell or share your data.</li>
+</ul></div>
+
+<h2>1. What stays on your device</h2>
+<p>The game keeps one save file in its private storage (in a web browser, in that site's storage). It holds:</p>
+<ul>
+  <li>settings: language, music, sound, vibration, battle speed and your choice about usage statistics;</li>
+  <li>progress: missions and stars, challenges, upgrades, supplies, difficulty, Hold Fast and daily bests, and your record in online duels;</li>
+  <li>your player ID, secret key and callsign (see section 2);</li>
+  <li>finished runs not yet sent, usage events not yet sent (at most 200, and only while statistics are on), the ID of your last online duel, and a copy of the game settings downloaded from our server.</li>
+</ul>
+<p>The save file as a whole never leaves your device. Uninstalling the game or clearing its storage deletes it. The Android app opts out of Android's cloud backup, so the file is not copied to your Google account; when you set up a new phone, Android's device-to-device transfer may still copy it.</p>
+
+<h2>2. Your player ID and callsign</h2>
+<p>The first time the game starts, it creates on your device:</p>
+<ul>
+  <li>a <strong>player ID</strong>: 32 random hexadecimal characters;</li>
+  <li>a <strong>secret key</strong>: 64 random hexadecimal characters, which proves to our server that the player ID is yours;</li>
+  <li>a <strong>callsign</strong> (the game shows it as “Your name”): a rank, a name and a number, such as “Corporal Badger 1917”. The rank follows your progress, the name comes from a fixed list of 64 words and the number is between 0 and 9999. You can draw a new name or number at random, but you cannot type one.</li>
+</ul>
+<p>The player ID and key are sent to our server, over an encrypted connection, the first time the game uses an online feature: when it checks at start-up (from the second start on) whether an online duel of yours is still running, when you open the leaderboards, when you finish a Hold Fast or daily battle (the run is sent automatically) and when you play an online duel. The server then registers the player ID and keeps only a SHA-256 hash of the key.</p>
+
+<h2>3. What our server stores</h2>
+<ul>
+  <li><strong>Player:</strong> the player ID, the hash of the key, your current callsign (stored as three small numbers) and when the player ID was registered.</li>
+  <li><strong>Leaderboards:</strong> your best run on each board (Hold Fast, per difficulty; daily, per day): difficulty, day, waves reached, battle length, enemy casualties, your losses, battle seed, army, requisitions used, how the battle ended, rules version and when it was sent. Other players see your callsign, waves, battle length and position on the leaderboards.</li>
+  <li><strong>Online duels:</strong> for each finished duel, the internal IDs of both players, the battle settings, start and end times, the winner, how it ended, its length, whether both games agreed on the result and whether it was a private room. During a duel your opponent sees your callsign and what you do on the battlefield. There is no chat, and no way to send text, pictures or voice to another player.</li>
+  <li><strong>Usage statistics</strong> (section 4), not linked to any player.</li>
+</ul>
+<p>Downloading the game settings, the daily battle and the number of players online sends nothing about you. We never receive typed text, names, e-mail addresses, device identifiers, location or contacts.</p>
+
+<h2>4. Usage statistics</h2>
+<p>To learn how the game is played and to balance it, the game sends short usage events unless you turn this off:</p>
+<table>
+  <tr><th>Event</th><th>What it contains</th></tr>
+  <tr><td>Game opened</td><td>language, rank, number of missions with stars, a range for supplies earned (for example “100-999”)</td></tr>
+  <tr><td>Battle started</td><td>mode, mission, difficulty, number of requisitions, game speed</td></tr>
+  <tr><td>Battle ended</td><td>mode, mission, difficulty, result, length in seconds, wave, stars and, in online duels, the number of reconnections</td></tr>
+  <tr><td>Upgrade bought</td><td>which upgrade and its level</td></tr>
+  <tr><td>Rank reached</td><td>the rank</td></tr>
+  <tr><td>Tutorial finished</td><td>nothing else</td></tr>
+</table>
+<p>Each event carries the time on your device; each batch carries the game version and the platform (for example “android”); the server adds the time it arrived. Every value is a word from a fixed list or a number within fixed limits. The game does not attach your player ID, or anything else that identifies you or your device, to these events.</p>
+<p><strong>To turn them off:</strong> Settings → “Share anonymous usage data”. Events waiting on your device are deleted at once and no more are sent.</p>
+
+<h2>5. IP addresses and server logs</h2>
+<p>Like any internet service, our server sees the IP address of each connection.</p>
+<ul>
+  <li>The game service keeps IP addresses only in memory, for a few minutes, to limit abusive traffic. It does not write them to its database or its logs. Its logs record the request path (without parameters), the result, the size and the duration, and for online duels how long the connection lasted and how it closed.</li>
+  <li>The web server in front of it keeps an access log with the IP address, time, request method and address (first 128 characters), result, size, response time and the user-agent text the app sends. We use it only to run and secure the service, and it is deleted after about 14 days.</li>
+</ul>
+<p>We do not use IP addresses to work out your location.</p>
+
+<h2>6. How long we keep data</h2>
+<ul>
+  <li>On your device: until you uninstall the game or clear its storage.</li>
+  <li>Player, leaderboard and duel records: for as long as the online features run, unless you ask us to delete them (section 9).</li>
+  <li>Usage events: 180 days, then deleted automatically.</li>
+  <li>Web server access logs: about 14 days.</li>
+  <li>IP addresses in the game service's memory: a few minutes.</li>
+</ul>
+
+<h2>7. Backups</h2>
+<p>The server's database is backed up every day. We keep one backup for each of the last 14 days, one for each of the last 8 weeks and one for each of the last 6 months. A record deleted from the database can therefore remain in a backup for up to about six months, until that backup is removed. Backups are used only to recover from a failure; if we ever restore one, we delete again any records whose deletion had been requested.</p>
+
+<h2>8. Sharing</h2>
+<p>We do not sell, rent or share your data with anyone, and we do not use it for advertising. Our server runs on rented hosting; the hosting company stores the data on our behalf and may not use it for anything else. We may disclose data where the law requires it.</p>
+
+<h2>9. Deleting your data and your rights</h2>
+<ul>
+  <li><strong>On your device:</strong> uninstalling the game or clearing its storage deletes everything stored there, including the player ID and key. Your online records stay on our server, but nothing links them to you or your device any more and the game cannot use them again; a new install gets a new player ID.</li>
+  <li><strong>On our server:</strong> write to <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> with your callsign as the game shows it and, if you can, the boards and days you played. As there are no accounts, this is how we find your records; if several players share that callsign we may ask for more details. We will delete your player record, and with it your leaderboard entries and duel results, and tell you when it is done. Usage events are not linked to any player, so they cannot be singled out; they are deleted after 180 days.</li>
+  <li>You can also ask us, at the same address, what we hold about your callsign, or object to our use of it. If you are in the European Economic Area or the United Kingdom, we rely on our legitimate interest in running the online features you use, keeping the service secure and improving the game; you may complain to your data protection authority.</li>
+</ul>
+
+<h2>10. Children</h2>
+<p>The game is not directed at children under 13, and we do not knowingly collect personal information from them. The game asks no one for personal information. If you believe a child under 13 has used the online features and want their records removed, write to <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
+
+<h2>11. Permissions</h2>
+<p>The Android app asks only for internet access (for the online features) and vibration (for battle feedback, which you can turn off in Settings).</p>
+
+<h2>12. Changes</h2>
+<p>If this policy changes, we will publish the new version here with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Sneyder Angulo (Twismart) – <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a></p>
+</section>
+<section id="es" lang="es">
+<p class="lang"><a href="#en">Read in English</a></p>
+<h1>Política de privacidad – Frontline 1917</h1>
+<p class="meta">Última actualización: 10 de diciembre de 2026</p>
+
+<p>Esta política explica qué guarda el juego Frontline 1917 («el juego») en tu dispositivo, qué envía a nuestro servidor de juego y qué hacemos con ello. Se aplica al juego en Android y en el navegador. El juego lo publica Sneyder Angulo (Twismart) («nosotros»), con quien puedes contactar en <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
+
+<div class="summary"><strong>En resumen</strong>
+<ul>
+  <li>No hay cuentas ni inicio de sesión. Nunca te pedimos tu nombre, correo electrónico, teléfono, contactos, fotos ni ubicación.</li>
+  <li>El juego no tiene anuncios, ni compras dentro de la app, ni código de analítica o publicidad de terceros. No usa el ID de publicidad.</li>
+  <li>Para las clasificaciones y los duelos en línea, el juego inventa un ID de jugador aleatorio en tu dispositivo. No se obtiene de tu dispositivo, de tu cuenta de Google ni de nada sobre ti.</li>
+  <li>El juego envía estadísticas de juego, no vinculadas a tu ID de jugador, salvo que las desactives en Ajustes.</li>
+  <li>No vendemos ni compartimos tus datos.</li>
+</ul></div>
+
+<h2>1. Lo que se queda en tu dispositivo</h2>
+<p>El juego guarda un archivo de partida en su almacenamiento privado (en el navegador, en el almacenamiento de ese sitio). Contiene:</p>
+<ul>
+  <li>ajustes: idioma, música, sonido, vibración, velocidad de batalla y tu elección sobre las estadísticas de uso;</li>
+  <li>progreso: misiones y estrellas, retos, mejoras, suministros, dificultad, mejores marcas en Resistencia y en la batalla diaria, y tu historial de duelos en línea;</li>
+  <li>tu ID de jugador, tu clave secreta y tu indicativo (ver la sección 2);</li>
+  <li>partidas terminadas aún sin enviar, eventos de uso aún sin enviar (como mucho 200, y solo mientras las estadísticas están activadas), el ID de tu último duelo en línea y una copia de los ajustes del juego descargados de nuestro servidor.</li>
+</ul>
+<p>El archivo de partida completo nunca sale de tu dispositivo. Desinstalar el juego o borrar su almacenamiento lo elimina. La app de Android no participa en la copia de seguridad en la nube de Android, así que el archivo no se copia a tu cuenta de Google; al configurar un teléfono nuevo, la transferencia entre dispositivos de Android aún podría copiarlo.</p>
+
+<h2>2. Tu ID de jugador y tu indicativo</h2>
+<p>La primera vez que se inicia, el juego crea en tu dispositivo:</p>
+<ul>
+  <li>un <strong>ID de jugador</strong>: 32 caracteres hexadecimales aleatorios;</li>
+  <li>una <strong>clave secreta</strong>: 64 caracteres hexadecimales aleatorios, que demuestran a nuestro servidor que el ID de jugador es tuyo;</li>
+  <li>un <strong>indicativo</strong> (el juego lo muestra como «Tu nombre»): un rango, un nombre y un número, como «Cabo Tejón 1917». El rango sigue tu progreso, el nombre sale de una lista fija de 64 palabras y el número va de 0 a 9999. Puedes sortear otro nombre u otro número, pero no puedes escribir uno.</li>
+</ul>
+<p>El ID de jugador y la clave se envían a nuestro servidor, por una conexión cifrada, la primera vez que el juego usa una función en línea: cuando al iniciarse (a partir del segundo inicio) comprueba si sigue en curso un duelo en línea tuyo, cuando abres las clasificaciones, cuando terminas una batalla de Resistencia o la batalla diaria (la partida se envía automáticamente) y cuando juegas un duelo en línea. Entonces el servidor registra el ID de jugador y guarda solo un hash SHA-256 de la clave.</p>
+
+<h2>3. Lo que guarda nuestro servidor</h2>
+<ul>
+  <li><strong>Jugador:</strong> el ID de jugador, el hash de la clave, tu indicativo actual (guardado como tres números pequeños) y cuándo se registró el ID de jugador.</li>
+  <li><strong>Clasificaciones:</strong> tu mejor partida en cada clasificación (Resistencia, por dificultad; diaria, por día): dificultad, día, oleadas alcanzadas, duración de la batalla, bajas enemigas, tus bajas, semilla de la batalla, ejército, pertrechos usados, cómo terminó la batalla, versión de las reglas y cuándo se envió. Los demás jugadores ven en las clasificaciones tu indicativo, tus oleadas, la duración de la batalla y tu puesto.</li>
+  <li><strong>Duelos en línea:</strong> de cada duelo terminado, los ID internos de ambos jugadores, los parámetros de la batalla, las horas de inicio y fin, el ganador, cómo terminó, su duración, si ambos juegos coincidieron en el resultado y si fue una sala privada. Durante un duelo tu rival ve tu indicativo y lo que haces en el campo de batalla. No hay chat, ni forma de enviar texto, imágenes o voz a otro jugador.</li>
+  <li><strong>Estadísticas de uso</strong> (sección 4), no vinculadas a ningún jugador.</li>
+</ul>
+<p>Descargar los ajustes del juego, la batalla diaria y el número de jugadores en línea no envía nada sobre ti. Nunca recibimos texto escrito, nombres, correos electrónicos, identificadores del dispositivo, ubicación ni contactos.</p>
+
+<h2>4. Estadísticas de uso</h2>
+<p>Para saber cómo se juega y equilibrar el juego, este envía breves eventos de uso, salvo que lo desactives:</p>
+<table>
+  <tr><th>Evento</th><th>Qué contiene</th></tr>
+  <tr><td>Juego abierto</td><td>idioma, rango, número de misiones con estrellas, un intervalo de suministros ganados (por ejemplo «100-999»)</td></tr>
+  <tr><td>Batalla iniciada</td><td>modo, misión, dificultad, número de pertrechos, velocidad de juego</td></tr>
+  <tr><td>Batalla terminada</td><td>modo, misión, dificultad, resultado, duración en segundos, oleada, estrellas y, en duelos en línea, el número de reconexiones</td></tr>
+  <tr><td>Mejora comprada</td><td>qué mejora y su nivel</td></tr>
+  <tr><td>Rango alcanzado</td><td>el rango</td></tr>
+  <tr><td>Tutorial terminado</td><td>nada más</td></tr>
+</table>
+<p>Cada evento lleva la hora de tu dispositivo; cada lote lleva la versión del juego y la plataforma (por ejemplo «android»); el servidor añade la hora de llegada. Cada valor es una palabra de una lista fija o un número dentro de límites fijos. El juego no añade a estos eventos tu ID de jugador ni nada que te identifique a ti o a tu dispositivo.</p>
+<p><strong>Para desactivarlas:</strong> Ajustes → «Compartir datos de uso anónimos». Los eventos pendientes en tu dispositivo se borran en el acto y no se envían más.</p>
+
+<h2>5. Direcciones IP y registros del servidor</h2>
+<p>Como cualquier servicio de internet, nuestro servidor ve la dirección IP de cada conexión.</p>
+<ul>
+  <li>El servicio del juego guarda las direcciones IP solo en memoria, durante unos minutos, para limitar el tráfico abusivo. No las escribe en su base de datos ni en sus registros. Sus registros anotan la ruta de la petición (sin parámetros), el resultado, el tamaño y la duración y, en los duelos en línea, cuánto duró la conexión y cómo se cerró.</li>
+  <li>El servidor web que tiene delante guarda un registro de accesos con la dirección IP, la hora, el método y la dirección de la petición (los primeros 128 caracteres), el resultado, el tamaño, el tiempo de respuesta y el texto de agente de usuario que envía la app. Lo usamos solo para operar y proteger el servicio, y se borra a los unos 14 días.</li>
+</ul>
+<p>No usamos las direcciones IP para averiguar tu ubicación.</p>
+
+<h2>6. Cuánto tiempo guardamos los datos</h2>
+<ul>
+  <li>En tu dispositivo: hasta que desinstales el juego o borres su almacenamiento.</li>
+  <li>Registros de jugador, clasificaciones y duelos: mientras funcionen las funciones en línea, salvo que nos pidas borrarlos (sección 9).</li>
+  <li>Eventos de uso: 180 días; después se borran automáticamente.</li>
+  <li>Registros de accesos del servidor web: unos 14 días.</li>
+  <li>Direcciones IP en la memoria del servicio del juego: unos minutos.</li>
+</ul>
+
+<h2>7. Copias de seguridad</h2>
+<p>La base de datos del servidor se copia cada día. Conservamos una copia de cada uno de los últimos 14 días, una de cada una de las últimas 8 semanas y una de cada uno de los últimos 6 meses. Por eso un registro borrado de la base de datos puede seguir en una copia hasta unos seis meses, hasta que esa copia se elimina. Las copias solo sirven para recuperarse de una avería; si alguna vez restauramos una, volvemos a borrar los registros cuyo borrado se hubiera pedido.</p>
+
+<h2>8. Compartir datos</h2>
+<p>No vendemos, alquilamos ni compartimos tus datos con nadie, ni los usamos para publicidad. Nuestro servidor funciona en un alojamiento alquilado; la empresa de alojamiento guarda los datos por cuenta nuestra y no puede usarlos para nada más. Podemos revelar datos cuando la ley lo exija.</p>
+
+<h2>9. Borrar tus datos y tus derechos</h2>
+<ul>
+  <li><strong>En tu dispositivo:</strong> desinstalar el juego o borrar su almacenamiento elimina todo lo que guarda allí, incluidos el ID de jugador y la clave. Tus registros en línea siguen en nuestro servidor, pero ya nada los vincula contigo ni con tu dispositivo y el juego no puede volver a usarlos; una instalación nueva recibe un ID de jugador nuevo.</li>
+  <li><strong>En nuestro servidor:</strong> escribe a <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> indicando tu indicativo tal como lo muestra el juego y, si puedes, las clasificaciones y los días en que jugaste. Como no hay cuentas, así es como encontramos tus registros; si varios jugadores comparten ese indicativo, puede que te pidamos más detalles. Borraremos tu registro de jugador y, con él, tus entradas en las clasificaciones y tus resultados de duelos, y te avisaremos cuando esté hecho. Los eventos de uso no están vinculados a ningún jugador, así que no se pueden distinguir; se borran a los 180 días.</li>
+  <li>También puedes pedirnos, en la misma dirección, qué datos tenemos de tu indicativo, u oponerte a que los usemos. Si estás en el Espacio Económico Europeo o en el Reino Unido, la base jurídica es nuestro interés legítimo en ofrecer las funciones en línea que usas, mantener la seguridad del servicio y mejorar el juego; puedes presentar una reclamación ante tu autoridad de protección de datos.</li>
+</ul>
+
+<h2>10. Menores</h2>
+<p>El juego no está dirigido a menores de 13 años y no recopilamos a sabiendas información personal suya. El juego no pide información personal a nadie. Si crees que un menor de 13 años ha usado las funciones en línea y quieres que borremos sus registros, escribe a <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
+
+<h2>11. Permisos</h2>
+<p>La app de Android solo pide acceso a internet (para las funciones en línea) y vibración (para la respuesta háptica en batalla, que puedes desactivar en Ajustes).</p>
+
+<h2>12. Cambios</h2>
+<p>Si esta política cambia, publicaremos aquí la nueva versión con una nueva fecha de entrada en vigor.</p>
+
+<h2>Contacto</h2>
+<p>Sneyder Angulo (Twismart) – <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
