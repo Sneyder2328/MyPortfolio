@@ -1,4 +1,5 @@
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Github, Linkedin, Twitter } from "../ui/SocialIcons";
 import { useLanguage } from "../../context/LanguageContext";
 import { trackEvent } from "../../utils/analytics";
 

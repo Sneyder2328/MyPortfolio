@@ -61,7 +61,7 @@ export function Button({
 
   const classes = clsx(baseStyles, variants[variant], sizes[size], className);
 
-  if ("href" in props) {
+  if (props.href !== undefined) {
     const { href, ...anchorProps } = props;
     return (
       <a href={href} className={classes} {...anchorProps}>

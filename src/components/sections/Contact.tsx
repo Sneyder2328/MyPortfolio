@@ -1,14 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import {
   Mail,
   Phone,
   Send,
-  Github,
-  Linkedin,
-  Twitter,
   MessageCircle,
   CheckCircle2,
 } from "lucide-react";
+import { Github, Linkedin, Twitter } from "../ui/SocialIcons";
 import { clsx } from "clsx";
 import { useLanguage } from "../../context/LanguageContext";
 import { trackEvent } from "../../utils/analytics";
@@ -76,7 +74,7 @@ export function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const channels = contactChannels(language);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     trackEvent("contact_form_submit");
     setStatus("submitting");

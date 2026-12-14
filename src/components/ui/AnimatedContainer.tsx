@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { clsx } from "clsx";
 import { useOnScreen } from "../../hooks/useOnScreen";
 
@@ -9,12 +9,22 @@ type AnimationType =
   | "slide-in-right"
   | "scale-in";
 
+type ContainerTag =
+  | "div"
+  | "li"
+  | "section"
+  | "article"
+  | "header"
+  | "footer"
+  | "main"
+  | "aside";
+
 interface AnimatedContainerProps {
   children: ReactNode;
   animation?: AnimationType;
   delay?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: ContainerTag;
   threshold?: number;
 }
 
@@ -50,7 +60,7 @@ export function AnimatedContainer({
 
   return (
     <Component
-      ref={ref as React.RefObject<HTMLDivElement>}
+      ref={ref as RefObject<never>}
       className={clsx(
         "opacity-0",
         isVisible && animationClasses[animation],

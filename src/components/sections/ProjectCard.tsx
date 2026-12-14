@@ -1,4 +1,5 @@
-import { ExternalLink, Github, Smartphone, Calendar, ChevronDown } from "lucide-react";
+import { ExternalLink, Smartphone, Calendar, ChevronDown } from "lucide-react";
+import { Github } from "../ui/SocialIcons";
 import { clsx } from "clsx";
 import { useState, useRef, useEffect } from "react";
 import type { Project } from "../../data/projects";
