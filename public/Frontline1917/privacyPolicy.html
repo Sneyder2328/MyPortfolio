@@ -31,7 +31,7 @@ th { background:var(--box); }
 <section id="en" lang="en">
 <p class="lang"><a href="#es">Leer en español</a></p>
 <h1>Privacy policy – Frontline 1917</h1>
-<p class="meta">Last updated: December 10, 2026</p>
+<p class="meta">Last updated on December 16, 2026</p>
 
 <p>This policy explains what the game Frontline 1917 (“the game”) keeps on your device, what it sends to our game server and what we do with it. It covers the game on Android and in a web browser. The game is developed and published by Sneyder Angulo (Twismart) (“we”, “us”), who is the data controller and can be reached at <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
 
@@ -40,7 +40,7 @@ th { background:var(--box); }
   <li>There are no accounts and no sign-in. We never ask for your name, e-mail address, phone number, contacts, photos or location.</li>
   <li>The game has no ads, no in-app purchases and no third-party analytics or advertising code. It does not use the advertising ID.</li>
   <li>For leaderboards and online duels the game makes up a random player ID on your device. It is not derived from your device, your Google account or anything about you.</li>
-  <li>Gameplay statistics, not linked to your player ID, are sent unless you turn them off in Settings. In Europe the game asks you first.</li>
+  <li>In the Google Play version with the “Share usage statistics” setting, we link activity across visits only with your permission. You can <a href="#delete-data">stop sharing and delete your statistics</a> in the game. Other versions use the earlier system described in section 4.</li>
   <li>We do not sell or share your data.</li>
 </ul></div>
 
@@ -51,6 +51,7 @@ th { background:var(--box); }
   <li>progress: missions and stars, challenges, upgrades, supplies, difficulty, Hold Fast and daily bests, and your record in online duels;</li>
   <li>your player ID, secret key and callsign (see section 2);</li>
   <li>finished runs not yet sent, usage events not yet sent (at most 200, and only while statistics are on), the ID of your last online duel, and a copy of the game settings downloaded from our server.</li>
+  <li>if you opt into linked statistics, a separate random installation code, a private deletion key, attempt counts and queued events. A local recovery copy protects your save.</li>
 </ul>
 <p>The save file as a whole never leaves your device. Uninstalling the game or clearing its storage deletes it. The Android app opts out of Android's cloud backup, so the file is not copied to your Google account; when you set up a new phone, Android's device-to-device transfer may still copy it.</p>
 
@@ -68,23 +69,27 @@ th { background:var(--box); }
   <li><strong>Player:</strong> the player ID, the hash of the key, your current callsign (stored as three small numbers) and when the player ID was registered.</li>
   <li><strong>Leaderboards:</strong> your best run on each board (Hold Fast, per difficulty; daily, per day): difficulty, day, waves reached, battle length, enemy casualties, your losses, battle seed, army, requisitions used, how the battle ended, rules version and when it was sent. Other players see your callsign, waves, battle length and position on the leaderboards.</li>
   <li><strong>Online duels:</strong> for each finished duel, the internal IDs of both players, the battle settings, start and end times, the winner, how it ended, its length, whether both games agreed on the result and whether it was a private room. During a duel your opponent sees your callsign and what you do on the battlefield. There is no chat, and no way to send text, pictures or voice to another player.</li>
-  <li><strong>Usage statistics</strong> (section 4), not linked to any player.</li>
+  <li><strong>Usage statistics</strong> as described in section 4. These records are kept separate from the player ID, leaderboards and online duels.</li>
 </ul>
 <p>Downloading the game settings, the daily battle and the number of players online sends nothing about you. We never receive typed text, names, e-mail addresses, device identifiers, location or contacts.</p>
 
 <h2>4. Usage statistics</h2>
-<p>To learn how the game is played and to balance it, the game sends short usage events unless you turn this off. From version 1.0.1, if your device appears to be in the European Economic Area, the United Kingdom or Switzerland, the game asks you first and records and sends nothing until you say yes. It has no access to your location: it goes by the country of your device’s language setting and by its time zone, so it may also ask in other places. The events are:</p>
+<p><strong>Google Play, starting with the version that offers “Share usage statistics”.</strong> We ask for your permission before recording or sending these statistics in any region. You can decline and keep playing. Your previous permission for anonymous statistics does not enable this option. A separate random code lets us measure progress and return visits on this installation. We do not use it for advertising.</p>
+<p>With your permission we send the following events to our game server over an encrypted connection. Each batch includes the platform, version, build and distribution channel. Each event has the device time, random event and session codes and, where relevant, a battle code. The server records receipt time.</p>
 <table>
   <tr><th>Event</th><th>What it contains</th></tr>
   <tr><td>Game opened</td><td>language, rank, number of missions with stars, a range for supplies earned (for example “100-999”)</td></tr>
-  <tr><td>Battle started</td><td>mode, mission, difficulty, number of requisitions, game speed</td></tr>
-  <tr><td>Battle ended</td><td>mode, mission, difficulty, result, length in seconds, wave, stars and, in online duels, the number of reconnections</td></tr>
+  <tr><td>Battle started</td><td>mode, mission, difficulty, number of requisitions, game speed and campaign attempt number</td></tr>
+  <tr><td>Battle ended</td><td>mode, mission, difficulty, result, end reason, restarts or exits, remaining calls where applicable, active time and simulated time, wave, stars and, in online duels, the number of reconnections</td></tr>
   <tr><td>Upgrade bought</td><td>which upgrade and its level</td></tr>
   <tr><td>Rank reached</td><td>the rank</td></tr>
   <tr><td>Tutorial finished</td><td>nothing else</td></tr>
+  <tr><td>Session started</td><td>first use, update, later consent or return</td></tr>
+  <tr><td>Mission preview</td><td>mission and difficulty</td></tr>
+  <tr><td>Daily challenge</td><td>card displayed, tap and reward granted</td></tr>
 </table>
-<p>Each event carries the time on your device; each batch carries the game version and the platform (for example “android”); the server adds the time it arrived. Every value is a word from a fixed list or a number within fixed limits. The game does not attach your player ID, or anything else that identifies you or your device, to these events.</p>
-<p><strong>To turn them off, or to change your answer:</strong> Settings → “Share anonymous usage data”. Events waiting on your device are deleted at once and no more are sent.</p>
+<p><strong>Earlier versions and versions with “Share anonymous usage data”.</strong> These send anonymous game opens, battle starts and results, upgrades, ranks and tutorial completions with time, app version and platform. There is no installation code in these statistics. Since 1.0.1, these versions ask first when language settings and time zone suggest the European Economic Area, UK or Switzerland. Elsewhere sharing may be on by default. Turn it off in Settings to clear the queue and stop sending. Earlier events cannot be identified by installation.</p>
+<p>See <a href="#delete-data">deletion and withdrawal</a> below. The choice about statistics does not affect the online features described in sections 2 and 3.</p>
 
 <h2>5. IP addresses and server logs</h2>
 <p>Like any internet service, our server sees the IP address of each connection.</p>
@@ -98,22 +103,24 @@ th { background:var(--box); }
 <ul>
   <li>On your device: until you uninstall the game or clear its storage.</li>
   <li>Player, leaderboard and duel records: for as long as the online features run, unless you ask us to delete them (section 9).</li>
-  <li>Usage events: 180 days, then deleted automatically.</li>
+  <li>We automatically remove usage events after 180 days from receipt in the hourly cleanup. You can delete linked statistics earlier.</li>
+  <li>After deletion we keep a one-way fingerprint of the statistics code and the deletion time for 180 days to block delayed uploads. This record contains no gameplay history. Existing aggregate reports cannot be traced to a specific installation.</li>
   <li>Web server access logs: about 14 days.</li>
   <li>IP addresses in the game service's memory: a few minutes.</li>
 </ul>
 
 <h2>7. Backups</h2>
-<p>The server's database is backed up every day. We keep one backup for each of the last 14 days, one for each of the last 8 weeks and one for each of the last 6 months. A record deleted from the database can therefore remain in a backup for up to about six months, until that backup is removed. Backups are used only to recover from a failure; if we ever restore one, we delete again any records whose deletion had been requested.</p>
+<p>Daily database backups exclude the linked usage events. They can contain the temporary upload-blocking record, old anonymous statistics and online game records. We keep daily copies for 14 days, weekly copies for eight weeks and monthly copies for six months. A deleted record in those copies can remain for about six months. Backups are for recovery only. We reapply online player deletion requests before resuming service.</p>
 
 <h2>8. Sharing</h2>
 <p>We do not sell, rent or share your data with anyone, and we do not use it for advertising. Our server runs on rented hosting; the hosting company stores the data on our behalf and may not use it for anything else. We may disclose data where the law requires it.</p>
 
 <h2 id="delete-data">9. Deleting your data and your rights</h2>
 <ul>
-  <li><strong>On your device:</strong> uninstalling the game or clearing its storage deletes everything stored there, including the player ID and key. Your online records stay on our server, but nothing links them to you or your device any more and the game cannot use them again; a new install gets a new player ID.</li>
-  <li><strong>On our server:</strong> write to <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> with your callsign as the game shows it and, if you can, the boards and days you played. As there are no accounts, this is how we find your records; if several players share that callsign we may ask for more details. We will delete your player record, and with it your leaderboard entries and duel results, and tell you when it is done. Usage events are not linked to any player, so they cannot be singled out; they are deleted after 180 days.</li>
-  <li>You can also ask us, at the same address, what we hold about your callsign, or object to our use of it. If you are in the European Economic Area or the United Kingdom, we rely on our legitimate interest in running the online features you use, keeping the service secure and improving the game; you may complain to your data protection authority.</li>
+  <li><strong>Linked statistics.</strong> Open Settings → Turn off and delete statistics → Delete statistics. This stops collection and clears queued events on this device. A private key authorizes deletion on our server. It is sent only for this request and is not stored on the server. The game retains it until confirmation, retries while open and tries again when you reopen the game. If offline, reconnect and wait for “Statistics deleted here and on the server” before uninstalling or clearing storage. Without this key we cannot locate those statistics by your callsign. They expire automatically. Sharing again uses a new code.</li>
+  <li><strong>On your device.</strong> Uninstalling or clearing storage removes your local save, progress and keys. This does not request deletion of online records.</li>
+  <li><strong>Online player, scores and duels.</strong> To request separate deletion of these records, email <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> with your callsign, boards and dates played. We may ask for more information to verify the request. Never send secret keys. We will confirm when deletion is complete.</li>
+  <li>You can also ask us, at the same address, what we hold about your callsign, or object to our use of it. If you are in the European Economic Area or the United Kingdom, we rely on our legitimate interest in running the online features you use, keeping the service secure and improving the game. Linked statistics rely on your consent, which you can withdraw at any time. You may complain to your data protection authority.</li>
 </ul>
 
 <h2>10. Children</h2>
@@ -131,7 +138,7 @@ th { background:var(--box); }
 <section id="es" lang="es">
 <p class="lang"><a href="#en">Read in English</a></p>
 <h1>Política de privacidad – Frontline 1917</h1>
-<p class="meta">Última actualización: 10 de diciembre de 2026</p>
+<p class="meta">Última actualización el 16 de diciembre de 2026</p>
 
 <p>Esta política explica qué guarda el juego Frontline 1917 («el juego») en tu dispositivo, qué envía a nuestro servidor de juego y qué hacemos con ello. Se aplica al juego en Android y en el navegador. El juego lo publica Sneyder Angulo (Twismart) («nosotros»), con quien puedes contactar en <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
 
@@ -140,7 +147,7 @@ th { background:var(--box); }
   <li>No hay cuentas ni inicio de sesión. Nunca te pedimos tu nombre, correo electrónico, teléfono, contactos, fotos ni ubicación.</li>
   <li>El juego no tiene anuncios, ni compras dentro de la app, ni código de analítica o publicidad de terceros. No usa el ID de publicidad.</li>
   <li>Para las clasificaciones y los duelos en línea, el juego inventa un ID de jugador aleatorio en tu dispositivo. No se obtiene de tu dispositivo, de tu cuenta de Google ni de nada sobre ti.</li>
-  <li>El juego envía estadísticas de juego, no vinculadas a tu ID de jugador, salvo que las desactives en Ajustes. En Europa te pregunta antes.</li>
+  <li>En la versión de Google Play con la opción «Compartir estadísticas», solo vinculamos la actividad entre visitas si aceptas. Puedes <a href="#borrar-datos">dejar de compartir y borrar tus estadísticas</a> desde el juego. Las demás versiones usan el sistema anterior descrito en la sección 4.</li>
   <li>No vendemos ni compartimos tus datos.</li>
 </ul></div>
 
@@ -151,6 +158,7 @@ th { background:var(--box); }
   <li>progreso: misiones y estrellas, retos, mejoras, suministros, dificultad, mejores marcas en Resistencia y en la batalla diaria, y tu historial de duelos en línea;</li>
   <li>tu ID de jugador, tu clave secreta y tu indicativo (ver la sección 2);</li>
   <li>partidas terminadas aún sin enviar, eventos de uso aún sin enviar (como mucho 200, y solo mientras las estadísticas están activadas), el ID de tu último duelo en línea y una copia de los ajustes del juego descargados de nuestro servidor.</li>
+  <li>si aceptas las estadísticas vinculadas, un código aleatorio independiente por instalación, una clave privada de borrado, contadores de intentos y eventos pendientes. Una copia local protege la partida.</li>
 </ul>
 <p>El archivo de partida completo nunca sale de tu dispositivo. Desinstalar el juego o borrar su almacenamiento lo elimina. La app de Android no participa en la copia de seguridad en la nube de Android, así que el archivo no se copia a tu cuenta de Google; al configurar un teléfono nuevo, la transferencia entre dispositivos de Android aún podría copiarlo.</p>
 
@@ -168,23 +176,27 @@ th { background:var(--box); }
   <li><strong>Jugador:</strong> el ID de jugador, el hash de la clave, tu indicativo actual (guardado como tres números pequeños) y cuándo se registró el ID de jugador.</li>
   <li><strong>Clasificaciones:</strong> tu mejor partida en cada clasificación (Resistencia, por dificultad; diaria, por día): dificultad, día, oleadas alcanzadas, duración de la batalla, bajas enemigas, tus bajas, semilla de la batalla, ejército, pertrechos usados, cómo terminó la batalla, versión de las reglas y cuándo se envió. Los demás jugadores ven en las clasificaciones tu indicativo, tus oleadas, la duración de la batalla y tu puesto.</li>
   <li><strong>Duelos en línea:</strong> de cada duelo terminado, los ID internos de ambos jugadores, los parámetros de la batalla, las horas de inicio y fin, el ganador, cómo terminó, su duración, si ambos juegos coincidieron en el resultado y si fue una sala privada. Durante un duelo tu rival ve tu indicativo y lo que haces en el campo de batalla. No hay chat, ni forma de enviar texto, imágenes o voz a otro jugador.</li>
-  <li><strong>Estadísticas de uso</strong> (sección 4), no vinculadas a ningún jugador.</li>
+  <li><strong>Estadísticas de uso</strong> según la sección 4. Se guardan por separado del ID de jugador, las clasificaciones y los duelos en línea.</li>
 </ul>
 <p>Descargar los ajustes del juego, la batalla diaria y el número de jugadores en línea no envía nada sobre ti. Nunca recibimos texto escrito, nombres, correos electrónicos, identificadores del dispositivo, ubicación ni contactos.</p>
 
 <h2>4. Estadísticas de uso</h2>
-<p>Para saber cómo se juega y equilibrar el juego, este envía breves eventos de uso, salvo que lo desactives. Desde la versión 1.0.1, si tu dispositivo parece estar en el Espacio Económico Europeo, el Reino Unido o Suiza, el juego te pregunta antes y no registra ni envía nada hasta que digas que sí. No tiene acceso a tu ubicación: se guía por el país del idioma de tu dispositivo y por su zona horaria, así que puede preguntar también en otros lugares. Los eventos son:</p>
+<p><strong>Google Play, desde la versión que ofrece «Compartir estadísticas».</strong> En todas las regiones pedimos tu permiso antes de registrar o enviar estas estadísticas. Puedes rechazarlo y seguir jugando. Haber aceptado antes las estadísticas anónimas no activa esta opción. Un código aleatorio independiente permite medir el progreso y las visitas de esta instalación. No lo usamos para publicidad.</p>
+<p>Si aceptas, enviamos al servidor del juego los siguientes eventos por una conexión cifrada. Cada lote incluye plataforma, versión, compilación y canal de distribución. Cada evento lleva la hora del dispositivo, códigos aleatorios de evento y sesión y, cuando corresponde, un código de partida. El servidor registra la hora de recepción.</p>
 <table>
   <tr><th>Evento</th><th>Qué contiene</th></tr>
   <tr><td>Juego abierto</td><td>idioma, rango, número de misiones con estrellas, un intervalo de suministros ganados (por ejemplo «100-999»)</td></tr>
-  <tr><td>Batalla iniciada</td><td>modo, misión, dificultad, número de pertrechos, velocidad de juego</td></tr>
-  <tr><td>Batalla terminada</td><td>modo, misión, dificultad, resultado, duración en segundos, oleada, estrellas y, en duelos en línea, el número de reconexiones</td></tr>
+  <tr><td>Batalla iniciada</td><td>modo, misión, dificultad, número de pertrechos, velocidad de juego y número de intento en campaña</td></tr>
+  <tr><td>Batalla terminada</td><td>modo, misión, dificultad, resultado, motivo de cierre, reinicios o salidas, refuerzos restantes cuando corresponda, tiempo activo y simulado, oleada, estrellas y, en duelos en línea, el número de reconexiones</td></tr>
   <tr><td>Mejora comprada</td><td>qué mejora y su nivel</td></tr>
   <tr><td>Rango alcanzado</td><td>el rango</td></tr>
   <tr><td>Tutorial terminado</td><td>nada más</td></tr>
+  <tr><td>Inicio de sesión</td><td>primer uso, actualización, aceptación posterior o regreso</td></tr>
+  <tr><td>Vista de misión</td><td>misión y dificultad</td></tr>
+  <tr><td>Batalla diaria</td><td>tarjeta visible, toque y recompensa otorgada</td></tr>
 </table>
-<p>Cada evento lleva la hora de tu dispositivo; cada lote lleva la versión del juego y la plataforma (por ejemplo «android»); el servidor añade la hora de llegada. Cada valor es una palabra de una lista fija o un número dentro de límites fijos. El juego no añade a estos eventos tu ID de jugador ni nada que te identifique a ti o a tu dispositivo.</p>
-<p><strong>Para desactivarlas, o para cambiar tu respuesta:</strong> Ajustes → «Compartir datos de uso anónimos». Los eventos pendientes en tu dispositivo se borran en el acto y no se envían más.</p>
+<p><strong>Versiones anteriores y versiones con «Compartir datos de uso anónimos».</strong> Envían aperturas, inicios y resultados de partidas, mejoras, rangos y tutoriales con hora, versión y plataforma. Estos eventos carecen de código de instalación. Desde la versión 1.0.1, si el idioma y la zona horaria sugieren el Espacio Económico Europeo, el Reino Unido o Suiza, preguntan antes. En otros lugares pueden estar activados por defecto. Desactívalos en Ajustes para vaciar la cola y detener los envíos. Los anteriores no se pueden identificar por instalación.</p>
+<p>Consulta <a href="#borrar-datos">cómo retirar tu permiso y borrar los datos</a>. La elección sobre las estadísticas no afecta las funciones en línea de las secciones 2 y 3.</p>
 
 <h2>5. Direcciones IP y registros del servidor</h2>
 <p>Como cualquier servicio de internet, nuestro servidor ve la dirección IP de cada conexión.</p>
@@ -198,22 +210,24 @@ th { background:var(--box); }
 <ul>
   <li>En tu dispositivo: hasta que desinstales el juego o borres su almacenamiento.</li>
   <li>Registros de jugador, clasificaciones y duelos: mientras funcionen las funciones en línea, salvo que nos pidas borrarlos (sección 9).</li>
-  <li>Eventos de uso: 180 días; después se borran automáticamente.</li>
+  <li>Los eventos de uso se eliminan automáticamente en la limpieza horaria al cumplir 180 días desde su recepción. Puedes borrar antes los vinculados.</li>
+  <li>Tras el borrado conservamos durante 180 días una huella irreversible del código estadístico y la fecha de borrado para bloquear envíos retrasados. Esa marca carece de historial de juego. Los informes agregados existentes no identifican instalaciones.</li>
   <li>Registros de accesos del servidor web: unos 14 días.</li>
   <li>Direcciones IP en la memoria del servicio del juego: unos minutos.</li>
 </ul>
 
 <h2>7. Copias de seguridad</h2>
-<p>La base de datos del servidor se copia cada día. Conservamos una copia de cada uno de los últimos 14 días, una de cada una de las últimas 8 semanas y una de cada uno de los últimos 6 meses. Por eso un registro borrado de la base de datos puede seguir en una copia hasta unos seis meses, hasta que esa copia se elimina. Las copias solo sirven para recuperarse de una avería; si alguna vez restauramos una, volvemos a borrar los registros cuyo borrado se hubiera pedido.</p>
+<p>Las copias diarias de la base de datos excluyen los eventos de uso vinculados. Pueden contener la marca temporal que bloquea reenvíos, estadísticas anónimas antiguas y registros de juego en línea. Conservamos copias diarias durante 14 días, semanales durante ocho semanas y mensuales durante seis meses. Un registro borrado puede permanecer en esas copias unos seis meses. Solo sirven para recuperación. Al restaurar, volvemos a aplicar las solicitudes de borrado de jugadores antes de reanudar el servicio.</p>
 
 <h2>8. Compartir datos</h2>
 <p>No vendemos, alquilamos ni compartimos tus datos con nadie, ni los usamos para publicidad. Nuestro servidor funciona en un alojamiento alquilado; la empresa de alojamiento guarda los datos por cuenta nuestra y no puede usarlos para nada más. Podemos revelar datos cuando la ley lo exija.</p>
 
 <h2 id="borrar-datos">9. Borrar tus datos y tus derechos</h2>
 <ul>
-  <li><strong>En tu dispositivo:</strong> desinstalar el juego o borrar su almacenamiento elimina todo lo que guarda allí, incluidos el ID de jugador y la clave. Tus registros en línea siguen en nuestro servidor, pero ya nada los vincula contigo ni con tu dispositivo y el juego no puede volver a usarlos; una instalación nueva recibe un ID de jugador nuevo.</li>
-  <li><strong>En nuestro servidor:</strong> escribe a <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> indicando tu indicativo tal como lo muestra el juego y, si puedes, las clasificaciones y los días en que jugaste. Como no hay cuentas, así es como encontramos tus registros; si varios jugadores comparten ese indicativo, puede que te pidamos más detalles. Borraremos tu registro de jugador y, con él, tus entradas en las clasificaciones y tus resultados de duelos, y te avisaremos cuando esté hecho. Los eventos de uso no están vinculados a ningún jugador, así que no se pueden distinguir; se borran a los 180 días.</li>
-  <li>También puedes pedirnos, en la misma dirección, qué datos tenemos de tu indicativo, u oponerte a que los usemos. Si estás en el Espacio Económico Europeo o en el Reino Unido, la base jurídica es nuestro interés legítimo en ofrecer las funciones en línea que usas, mantener la seguridad del servicio y mejorar el juego; puedes presentar una reclamación ante tu autoridad de protección de datos.</li>
+  <li><strong>Estadísticas vinculadas.</strong> Abre Ajustes → Desactivar y borrar estadísticas → Borrar estadísticas. Se detiene la recogida y se vacía la cola del dispositivo. Una clave privada autoriza el borrado en el servidor. Solo se envía para esa solicitud y el servidor no la guarda. El juego la conserva hasta recibir confirmación y reintenta el borrado mientras está abierto y cuando vuelves a abrirlo. Si estás sin conexión, vuelve a conectarte y espera a ver «Estadísticas borradas aquí y en el servidor» antes de desinstalar o borrar el almacenamiento. Sin la clave no podemos localizar esas estadísticas por tu indicativo. Caducarán automáticamente. Si vuelves a aceptar se usará otro código.</li>
+  <li><strong>En tu dispositivo.</strong> Desinstalar o borrar el almacenamiento elimina el guardado local, el progreso y las claves. Esta acción no solicita que se borren los registros del servidor.</li>
+  <li><strong>Jugador en línea, clasificaciones y duelos.</strong> Para pedir por separado el borrado de estos registros, escribe a <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> con tu indicativo, clasificaciones y días en que jugaste. Podemos solicitar más información para verificar la solicitud. Nunca envíes claves secretas. Te avisaremos cuando haya terminado el borrado.</li>
+  <li>También puedes pedirnos, en la misma dirección, qué datos tenemos de tu indicativo, u oponerte a que los usemos. Si estás en el Espacio Económico Europeo o en el Reino Unido, la base jurídica es nuestro interés legítimo en ofrecer las funciones en línea que usas, mantener la seguridad del servicio y mejorar el juego. Las estadísticas vinculadas se basan en tu consentimiento, que puedes retirar cuando quieras. Puedes presentar una reclamación ante tu autoridad de protección de datos.</li>
 </ul>
 
 <h2>10. Menores</h2>
