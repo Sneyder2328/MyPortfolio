@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy – Minesweeper: Big Tiles &amp; No Guess</title>
+<style>
+:root { --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --link:#0b57d0; --box:#f3f6fb; --line:#d8dee4; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111418; --fg:#e6e8eb; --muted:#9aa4af; --link:#8ab4f8; --box:#1b2129; --line:#2d333b; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+h1 { font-size:1.6rem; line-height:1.3; margin:0 0 4px; }
+h2 { font-size:1.1rem; margin:28px 0 8px; }
+.meta { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+.summary { background:var(--box); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:16px 0 8px; }
+.summary ul { margin:8px 0 0; }
+a { color:var(--link); overflow-wrap:anywhere; }
+li { margin:4px 0; }
+section + section { border-top:1px solid var(--line); margin-top:48px; padding-top:32px; }
+table { border-collapse:collapse; width:100%; font-size:.95rem; margin:8px 0; }
+th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--line); }
+th { background:var(--box); }
+.lang { margin:0 0 20px; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<section id="en" lang="en">
+<p class="lang"><a href="#es">Leer en español</a></p>
+<h1>Privacy policy – Minesweeper: Big Tiles &amp; No Guess</h1>
+<p class="meta">Last updated: December 18, 2026</p>
+
+<p>This policy explains what the Android game “Minesweeper: Big Tiles &amp; No Guess” (shown on your device as “Minesweeper”, package <code>com.sneyderangulo.minesweeper</code>; “the game”) keeps on your device, what it sends to our server if you turn on its optional online features, and what we do with it. The game is developed and published by Sneyder Angulo (Twismart) (“we”, “us”), who is the data controller and can be reached at <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
+
+<div class="summary"><strong>In short</strong>
+<ul>
+  <li>Everything except “Online” works without a connection and without sending any data. <strong>Nothing leaves your device until you accept the “Online” notice</strong> (it appears the first time you open the daily leaderboard or Duels, or when you turn online on in Settings).</li>
+  <li>There are no accounts and no sign-in. We never ask for your name, e-mail address, phone number, contacts, photos or location.</li>
+  <li>This version has no ads, no in-app purchases and no third-party analytics, advertising or crash-reporting code. It does not use the advertising ID.</li>
+  <li>If you turn online on, the game sends a random ID made on your device, a nickname drawn from word lists (never typed), your daily-puzzle times, attempts and moves, and your duel results.</li>
+  <li>You can delete your online data at any time from Settings → Online → “Delete my online data”. We do not sell or share your data.</li>
+</ul></div>
+
+<h2>1. What stays on your device</h2>
+<p>The game keeps these files in its private storage on your device. They are never sent to us:</p>
+<ul>
+  <li><strong>Settings:</strong> theme, cell size, long-press action and duration, “open around numbers”, question marks, sound, vibration, reduced animations, keep screen on, your last classic choices (no-guess switch and custom size) and whether you accepted the “Online” notice.</li>
+  <li><strong>Games in progress</strong> (classic, levels and daily puzzle), with their moves and clock, so you can continue later.</li>
+  <li><strong>Statistics and progress:</strong> games played and won, best times with their dates, streaks, level stars, completed daily puzzles and your duel wins and losses.</li>
+</ul>
+<p>Uninstalling the game or clearing its storage deletes all of this. If your device's backup service is on (for example Android's backup to your Google account), your settings, statistics and progress may be included in that backup and restored on a new device. Games in progress, your online player ID and key (section 2) and daily results waiting to be sent are always excluded from backups and device transfers.</p>
+
+<h2>2. When the game connects to the internet</h2>
+<p>Online is optional. The daily leaderboard and duels use our server; the rest of the game never does. Until you accept the “Online” notice the game makes no network request at all, and a daily puzzle you win before that is not stored for sending later. If you choose “Not now”, nothing changes.</p>
+<p>When you accept, the game creates on your device:</p>
+<ul>
+  <li>a <strong>player ID</strong>: 32 random hexadecimal characters. It is not derived from your device, your Google or Amazon account, the advertising ID or anything about you;</li>
+  <li>a <strong>secret key</strong>: 64 random hexadecimal characters that prove to our server that the player ID is yours;</li>
+  <li>a <strong>nickname</strong>, such as “Brave Otter 4821”: an adjective, an animal and a number drawn at random from the game's own lists. You can draw a new one in Settings, but you cannot type one, so no player can write anything that others see.</li>
+</ul>
+<p>These stay on your device in a file that is excluded from backups and device transfers. All connections to our server (<code>api.minesweeper.sneyderangulo.com</code>) are encrypted (HTTPS and secure WebSocket).</p>
+
+<h2>3. What is sent and what our server stores</h2>
+<p>After you accept, the game sends:</p>
+<table>
+  <tr><th>When</th><th>What is sent</th><th>What the server keeps</th></tr>
+  <tr><td>When you accept, and when you change your nickname</td><td>Player ID, secret key and nickname (as three small numbers)</td><td>The player ID, a SHA-256 hash of the key (never the key itself), the nickname as three numbers, when the player was registered and when it was last seen (to the hour)</td></tr>
+  <tr><td>When you win the daily puzzle on its own day without a hint</td><td>The day, your total time over all attempts, the number of attempts, your nickname and the moves of the winning attempt (each cell opened and the time since the previous move)</td><td>All of it, plus when it arrived. The server replays the moves on that day's board to check the result before ranking it</td></tr>
+  <tr><td>When you open the leaderboard</td><td>Player ID and key, so your own position can be shown</td><td>Nothing new</td></tr>
+  <tr><td>During a duel</td><td>Player ID, key, nickname, the app version and each cell you open (checked by the server as you play)</td><td>For each finished duel: the internal IDs of both players, board size and board number, whether it was a private room, start and end times, winner, how it ended, and the cells opened and mines hit by each player. The individual moves of a duel are not stored</td></tr>
+</table>
+<p>Once you have accepted, the game also asks the server from time to time whether online is available and how many players are connected; that request carries nothing about you.</p>
+<p><strong>What other players see:</strong> on the daily leaderboard, your nickname, time, attempts and position; in a duel, your nickname, your progress as a percentage, your mistakes and the result. The duel lobby shows how many people are connected. There is no chat and no way to send text, pictures or voice to another player. Private rooms use a 5-character code made by the server, which you share yourself outside the game.</p>
+<p>We never receive names, e-mail addresses, typed text, device identifiers, the advertising ID, contacts or location.</p>
+
+<h2>4. IP addresses and server logs</h2>
+<p>Like any internet service, our server sees the IP address of each connection.</p>
+<ul>
+  <li>The game service keeps IP addresses only in memory, for a few minutes, to limit abusive traffic. It does not write them to its database or its logs. Its logs record the request path (without parameters), the result, the size and the duration, and for duels how the match and the connection ended; they contain no player IDs, nicknames or IP addresses.</li>
+  <li>The web server in front of it keeps an access log with the IP address, time, request method and address (first 128 characters), result, size, response time and the user-agent text sent by the app's network library. We use it only to run and secure the service, and it is deleted automatically after about 14 days.</li>
+</ul>
+<p>We do not use IP addresses to work out your location.</p>
+
+<h2>5. How long we keep data</h2>
+<ul>
+  <li><strong>On your device:</strong> until you uninstall the game or clear its storage. A daily result waiting to be sent stays only until the server accepts it or you delete your online data.</li>
+  <li><strong>Player record, daily results (with their moves) and duel results:</strong> for as long as the online features run, unless you delete them (section 8). Daily leaderboards stay readable for past days. We keep the moves of winning daily puzzles to check results and to improve the game, for example to offer recorded opponents in a later version; if we ever show them to other players, we will update this policy first.</li>
+  <li><strong>Web server access logs:</strong> about 14 days.</li>
+  <li><strong>IP addresses in the game service's memory:</strong> a few minutes.</li>
+</ul>
+
+<h2>6. Backups</h2>
+<p>The server's database is backed up every day. We keep one backup for each of the last 14 days, one for each of the last 8 weeks and one for each of the last 6 months. A record deleted from the database can therefore remain in a backup for up to about six months, until that backup is removed. Backups stay on our server and are used only to recover from a failure.</p>
+
+<h2>7. Sharing</h2>
+<p>We do not sell, rent or share your data with anyone, and we do not use it for advertising. Our server runs on rented hosting; the hosting company stores the data on our behalf and may not use it for anything else. We may disclose data where the law requires it.</p>
+
+<h2 id="delete-data">8. Deleting your data and your rights</h2>
+<ul>
+  <li><strong>From the game (immediate):</strong> open Settings → Online → <strong>“Delete my online data”</strong> and confirm. The server deletes your player record and, with it, your nickname and all your daily results and their moves. In duels you played, your side is unlinked from you and only your rival's side keeps a link to them. The game then forgets your player ID, key and any result waiting to be sent, and turns online off. Your games, statistics and progress on the device are not affected. If you turn online on again later, you get a new player ID and nickname. You need a connection for this; if it fails, nothing is changed and you can try again.</li>
+  <li><strong>By e-mail:</strong> if you can no longer use the game (for example, you uninstalled it), write to <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> with your nickname as the game showed it and, if you can, the days you played the daily puzzle. As there are no accounts, this is how we find your records; if several players share that nickname we may ask for more details. We will delete them and tell you when it is done.</li>
+  <li><strong>Uninstalling</strong> or clearing the game's storage deletes everything on your device, including the player ID and key. Your online records then stay on our server, but nothing links them to you or your device and the game cannot use them again; you can still ask us to delete them by e-mail.</li>
+  <li>You can also ask us, at the same address, what we hold about your nickname, or object to our use of it. If you are in the European Economic Area or the United Kingdom, we process this data to provide the online features you chose to turn on and, for the server logs and rate limits, on the basis of our legitimate interest in keeping the service secure; you may complain to your data protection authority.</li>
+</ul>
+
+<h2>9. Children</h2>
+<p>The game is not directed at children under 13, and we do not knowingly collect personal information from them. The game asks no one for personal information, and its online features are off until someone accepts the notice. If you believe a child under 13 has used the online features, you can delete the data from the game as described above or write to <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> and we will delete it.</p>
+
+<h2>10. Permissions</h2>
+<p>The Android app asks only for:</p>
+<ul>
+  <li><strong>Internet access</strong>, used only by the online features, after you accept the notice;</li>
+  <li><strong>Network state</strong>, so that a daily result waiting to be sent goes out as soon as the connection is back. The game starts watching the network only after you accept the notice.</li>
+</ul>
+<p>Vibration uses the system's touch feedback, which needs no permission, and can be turned off in Settings. The list of permissions may also show one ending in “DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION”: it is added automatically by Android's support libraries, is private to the game and gives it no access to your data.</p>
+
+<h2>11. Ads in a future version</h2>
+<p>This version has no ads. A future version may show ads, and those may involve an advertising provider collecting data from your device. If that happens, we will update this policy before that version is released, and you will be told what changes.</p>
+
+<h2>12. Changes</h2>
+<p>If this policy changes, we will publish the new version here with a new date at the top.</p>
+
+<h2>Contact</h2>
+<p>Sneyder Angulo (Twismart) – <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a></p>
+</section>
+
+<section id="es" lang="es">
+<p class="lang"><a href="#en">Read in English</a></p>
+<h1>Política de privacidad – Buscaminas: Clásico y Sin Adivinar</h1>
+<p class="meta">Última actualización: 18 de diciembre de 2026</p>
+
+<p>Esta política explica qué guarda el juego para Android «Buscaminas: Clásico y Sin Adivinar» (en tu dispositivo aparece como «Buscaminas», paquete <code>com.sneyderangulo.minesweeper</code>; «el juego») en tu dispositivo, qué envía a nuestro servidor si activas sus funciones en línea opcionales y qué hacemos con ello. El juego lo desarrolla y publica Sneyder Angulo (Twismart) («nosotros»), responsable del tratamiento, con quien puedes contactar en <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a>.</p>
+
+<div class="summary"><strong>En resumen</strong>
+<ul>
+  <li>Todo menos «En línea» funciona sin conexión y sin enviar ningún dato. <strong>Nada sale de tu dispositivo hasta que aceptas el aviso de «En línea»</strong> (aparece la primera vez que abres la clasificación del diario o los Duelos, o cuando activas lo en línea en Ajustes).</li>
+  <li>No hay cuentas ni inicio de sesión. Nunca te pedimos tu nombre, correo electrónico, teléfono, contactos, fotos ni ubicación.</li>
+  <li>Esta versión no tiene anuncios, ni compras dentro de la app, ni código de terceros de analítica, publicidad o informes de errores. No usa el identificador de publicidad.</li>
+  <li>Si activas lo en línea, el juego envía un identificador aleatorio creado en tu dispositivo, un apodo sacado de listas de palabras (nunca escrito), tus tiempos, intentos y jugadas del puzle diario, y los resultados de tus duelos.</li>
+  <li>Puedes borrar tus datos en línea cuando quieras desde Ajustes → En línea → «Borrar mis datos en línea». No vendemos ni compartimos tus datos.</li>
+</ul></div>
+
+<h2>1. Lo que se queda en tu dispositivo</h2>
+<p>El juego guarda estos archivos en su almacenamiento privado del dispositivo. Nunca nos los envía:</p>
+<ul>
+  <li><strong>Ajustes:</strong> tema, tamaño de celda, acción y duración de la pulsación larga, «abrir alrededor de los números», marcas «?», sonido, vibración, animaciones reducidas, pantalla siempre encendida, tus últimas elecciones del clásico (interruptor sin adivinar y tamaño personalizado) y si aceptaste el aviso de «En línea».</li>
+  <li><strong>Partidas en curso</strong> (clásico, niveles y puzle diario), con sus jugadas y su reloj, para que puedas continuarlas.</li>
+  <li><strong>Estadísticas y progreso:</strong> partidas jugadas y ganadas, mejores tiempos con su fecha, rachas, estrellas de los niveles, puzles diarios completados y tus duelos ganados y perdidos.</li>
+</ul>
+<p>Desinstalar el juego o borrar su almacenamiento lo elimina todo. Si tienes activada la copia de seguridad del dispositivo (por ejemplo, la de Android en tu cuenta de Google), tus ajustes, estadísticas y progreso pueden ir en esa copia y restaurarse en un dispositivo nuevo. Las partidas en curso, tu identificador y tu clave en línea (sección 2) y los resultados del diario pendientes de envío quedan siempre fuera de las copias y de las transferencias entre dispositivos.</p>
+
+<h2>2. Cuándo se conecta el juego a internet</h2>
+<p>Lo en línea es opcional. La clasificación del diario y los duelos usan nuestro servidor; el resto del juego, nunca. Hasta que aceptas el aviso de «En línea» el juego no hace ninguna petición de red, y un puzle diario que ganes antes no se guarda para enviarlo después. Si eliges «Ahora no», no cambia nada.</p>
+<p>Al aceptar, el juego crea en tu dispositivo:</p>
+<ul>
+  <li>un <strong>identificador de jugador</strong>: 32 caracteres hexadecimales aleatorios. No se obtiene de tu dispositivo, de tu cuenta de Google o de Amazon, del identificador de publicidad ni de nada sobre ti;</li>
+  <li>una <strong>clave secreta</strong>: 64 caracteres hexadecimales aleatorios que demuestran a nuestro servidor que el identificador es tuyo;</li>
+  <li>un <strong>apodo</strong>, como «Nutria Audaz 4821»: un adjetivo, un animal y un número sorteados de las listas propias del juego. Puedes sortear otro en Ajustes, pero no escribirlo, así que nadie puede escribir nada que vean los demás.</li>
+</ul>
+<p>Se guardan en tu dispositivo en un archivo que queda fuera de las copias de seguridad y de las transferencias. Todas las conexiones con nuestro servidor (<code>api.minesweeper.sneyderangulo.com</code>) van cifradas (HTTPS y WebSocket seguro).</p>
+
+<h2>3. Qué se envía y qué guarda nuestro servidor</h2>
+<p>Después de aceptar, el juego envía:</p>
+<table>
+  <tr><th>Cuándo</th><th>Qué se envía</th><th>Qué guarda el servidor</th></tr>
+  <tr><td>Al aceptar y al cambiar de apodo</td><td>Identificador, clave y apodo (como tres números pequeños)</td><td>El identificador, un hash SHA-256 de la clave (nunca la clave), el apodo como tres números, cuándo se registró el jugador y cuándo se le vio por última vez (redondeado a la hora)</td></tr>
+  <tr><td>Al ganar el puzle diario en su fecha y sin pista</td><td>El día, tu tiempo total sumando todos los intentos, el número de intentos, tu apodo y las jugadas del intento ganador (cada celda abierta y el tiempo desde la jugada anterior)</td><td>Todo ello, más la hora de llegada. El servidor reproduce las jugadas sobre el tablero de ese día para comprobar el resultado antes de clasificarlo</td></tr>
+  <tr><td>Al abrir la clasificación</td><td>Identificador y clave, para mostrar tu posición</td><td>Nada nuevo</td></tr>
+  <tr><td>Durante un duelo</td><td>Identificador, clave, apodo, la versión de la app y cada celda que abres (el servidor las comprueba mientras juegas)</td><td>De cada duelo terminado: los identificadores internos de los dos jugadores, el tamaño y el número de tablero, si fue en sala privada, las horas de inicio y fin, el ganador, cómo terminó, y las celdas abiertas y minas pisadas por cada uno. Las jugadas sueltas del duelo no se guardan</td></tr>
+</table>
+<p>Una vez aceptado, el juego pregunta también de vez en cuando al servidor si lo en línea está disponible y cuántas personas hay conectadas; esa petición no lleva nada sobre ti.</p>
+<p><strong>Lo que ven los demás:</strong> en la clasificación del diario, tu apodo, tu tiempo, tus intentos y tu puesto; en un duelo, tu apodo, tu avance en porcentaje, tus fallos y el resultado. El lobby de duelos muestra cuánta gente hay conectada. No hay chat ni forma de enviar texto, imágenes o voz a otro jugador. Las salas privadas usan un código de 5 caracteres que crea el servidor y que compartes tú fuera del juego.</p>
+<p>Nunca recibimos nombres, correos electrónicos, texto escrito, identificadores del dispositivo, el identificador de publicidad, contactos ni ubicación.</p>
+
+<h2>4. Direcciones IP y registros del servidor</h2>
+<p>Como cualquier servicio de internet, nuestro servidor ve la dirección IP de cada conexión.</p>
+<ul>
+  <li>El servicio del juego guarda las direcciones IP solo en memoria, durante unos minutos, para limitar el tráfico abusivo. No las escribe en su base de datos ni en sus registros. Sus registros anotan la ruta de la petición (sin parámetros), el resultado, el tamaño y la duración y, en los duelos, cómo terminaron la partida y la conexión; no contienen identificadores de jugador, apodos ni direcciones IP.</li>
+  <li>El servidor web que tiene delante guarda un registro de accesos con la dirección IP, la hora, el método y la dirección de la petición (los primeros 128 caracteres), el resultado, el tamaño, el tiempo de respuesta y el texto de agente de usuario que envía la biblioteca de red de la app. Lo usamos solo para operar y proteger el servicio, y se borra automáticamente al cabo de unos 14 días.</li>
+</ul>
+<p>No usamos las direcciones IP para averiguar tu ubicación.</p>
+
+<h2>5. Cuánto tiempo guardamos los datos</h2>
+<ul>
+  <li><strong>En tu dispositivo:</strong> hasta que desinstales el juego o borres su almacenamiento. Un resultado del diario pendiente de envío se queda solo hasta que el servidor lo acepta o hasta que borras tus datos en línea.</li>
+  <li><strong>Registro de jugador, resultados del diario (con sus jugadas) y resultados de duelos:</strong> mientras funcionen las funciones en línea, salvo que los borres (sección 8). Las clasificaciones de días pasados siguen pudiéndose consultar. Guardamos las jugadas de los diarios ganados para comprobar los resultados y mejorar el juego, por ejemplo para ofrecer rivales grabados en una versión futura; si alguna vez se las mostramos a otros jugadores, actualizaremos antes esta política.</li>
+  <li><strong>Registros de accesos del servidor web:</strong> unos 14 días.</li>
+  <li><strong>Direcciones IP en la memoria del servicio del juego:</strong> unos minutos.</li>
+</ul>
+
+<h2>6. Copias de seguridad</h2>
+<p>La base de datos del servidor se copia cada día. Conservamos una copia de cada uno de los últimos 14 días, una de cada una de las últimas 8 semanas y una de cada uno de los últimos 6 meses. Por eso un registro borrado de la base de datos puede seguir en una copia hasta unos seis meses, hasta que esa copia se elimina. Las copias se quedan en nuestro servidor y solo sirven para recuperarse de una avería.</p>
+
+<h2>7. Compartir datos</h2>
+<p>No vendemos, alquilamos ni compartimos tus datos con nadie, ni los usamos para publicidad. Nuestro servidor funciona en un alojamiento alquilado; la empresa de alojamiento guarda los datos por cuenta nuestra y no puede usarlos para nada más. Podemos revelar datos cuando la ley lo exija.</p>
+
+<h2 id="borrar-datos">8. Borrar tus datos y tus derechos</h2>
+<ul>
+  <li><strong>Desde el juego (al momento):</strong> abre Ajustes → En línea → <strong>«Borrar mis datos en línea»</strong> y confirma. El servidor borra tu registro de jugador y, con él, tu apodo y todos tus resultados del diario con sus jugadas. En los duelos que jugaste, tu parte deja de estar vinculada a ti y solo la de tu rival sigue vinculada a esa persona. Después, el juego olvida tu identificador, tu clave y cualquier resultado pendiente de envío, y desactiva lo en línea. Tus partidas, estadísticas y progreso en el dispositivo no cambian. Si vuelves a activar lo en línea, recibes un identificador y un apodo nuevos. Hace falta conexión; si falla, no se cambia nada y puedes volver a intentarlo.</li>
+  <li><strong>Por correo:</strong> si ya no puedes usar el juego (por ejemplo, porque lo desinstalaste), escribe a <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> indicando tu apodo tal como lo mostraba el juego y, si puedes, los días en que jugaste el puzle diario. Como no hay cuentas, así es como encontramos tus registros; si varios jugadores comparten ese apodo, puede que te pidamos más detalles. Los borraremos y te avisaremos cuando esté hecho.</li>
+  <li><strong>Desinstalar</strong> el juego o borrar su almacenamiento elimina todo lo que hay en tu dispositivo, incluidos el identificador y la clave. Tus registros en línea siguen entonces en nuestro servidor, pero ya nada los vincula contigo ni con tu dispositivo y el juego no puede volver a usarlos; aun así puedes pedirnos por correo que los borremos.</li>
+  <li>También puedes pedirnos, en la misma dirección, qué datos tenemos de tu apodo, u oponerte a que los usemos. Si estás en el Espacio Económico Europeo o en el Reino Unido, tratamos estos datos para ofrecerte las funciones en línea que decidiste activar y, en el caso de los registros del servidor y los límites de tráfico, por nuestro interés legítimo en mantener la seguridad del servicio; puedes presentar una reclamación ante tu autoridad de protección de datos.</li>
+</ul>
+
+<h2>9. Menores</h2>
+<p>El juego no está dirigido a menores de 13 años y no recopilamos a sabiendas información personal suya. El juego no pide información personal a nadie, y sus funciones en línea están desactivadas hasta que alguien acepta el aviso. Si crees que un menor de 13 años ha usado las funciones en línea, puedes borrar los datos desde el juego como se explica arriba o escribirnos a <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a> y los borraremos.</p>
+
+<h2>10. Permisos</h2>
+<p>La app de Android solo pide:</p>
+<ul>
+  <li><strong>Acceso a internet</strong>, que usan solo las funciones en línea, después de aceptar el aviso;</li>
+  <li><strong>Estado de la red</strong>, para que un resultado del diario pendiente se envíe en cuanto vuelva la conexión. El juego empieza a vigilar la red solo después de que aceptes el aviso.</li>
+</ul>
+<p>La vibración usa la respuesta táctil del sistema, que no necesita permiso, y se puede desactivar en Ajustes. La lista de permisos puede mostrar también uno que termina en «DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION»: lo añaden automáticamente las bibliotecas de soporte de Android, es privado del juego y no le da acceso a tus datos.</p>
+
+<h2>11. Anuncios en una versión futura</h2>
+<p>Esta versión no tiene anuncios. Una versión futura podrá mostrarlos, y eso puede suponer que un proveedor de publicidad recoja datos de tu dispositivo. Si ocurre, actualizaremos esta política antes de publicar esa versión y explicaremos qué cambia.</p>
+
+<h2>12. Cambios</h2>
+<p>Si esta política cambia, publicaremos aquí la nueva versión con una nueva fecha arriba.</p>
+
+<h2>Contacto</h2>
+<p>Sneyder Angulo (Twismart) – <a href="mailto:info.twismart@gmail.com">info.twismart@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
