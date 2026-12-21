@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { App } from "../../components/App";
+import "../../styles/global.css";
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: "es" as const } },
+    { params: { lang: "en" as const } },
+  ];
+}
+
+const { lang } = Astro.params;
+---
+
+<Layout lang={lang}>
+  <App client:load language={lang} buildYear={new Date().getFullYear()} />
+</Layout>

@@ -73,7 +73,7 @@ The development server runs at `http://localhost:4321`
 
 ## 🌍 Internationalization
 
-The site supports English and Spanish. Language preference is automatically saved to localStorage. Toggle between languages using the language picker in the navigation bar.
+Each language is its own prerendered page: `/es/` and `/en/`. The redirects in `vercel.json` send `/` to one of them, in this order: the choice saved by the language picker (`lang` cookie), Spanish for visitors in Venezuela, then the browser language. Requests without a language, such as most crawlers, get Spanish.
 
 ## 📬 Contact Form
 
@@ -85,7 +85,7 @@ The contact form is powered by [Formspree](https://formspree.io). To use your ow
 
 ## 🚢 Deployment
 
-This site is configured for deployment on Netlify. The `public/_redirects` file handles any necessary redirects.
+Vercel deploys every push to `main`. Redirects live in `vercel.json`.
 
 ```bash
 # Build for production

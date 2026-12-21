@@ -52,11 +52,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* English visitors: hide the prerendered Spanish until React swaps the text */
-.lang-pending body {
-  visibility: hidden;
-}
-
 /* Selection */
 ::selection {
   background-color: rgba(255, 255, 255, 0.2);

@@ -8,6 +8,11 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [react()],
 
+  // Fallback for local runs: in production vercel.json picks the language of "/".
+  redirects: {
+    "/": "/es/",
+  },
+
   vite: {
     plugins: [tailwindcss()]
   }

@@ -1,56 +1,45 @@
 ---
+import { en } from "../data/translations/en";
+import { es } from "../data/translations/es";
+
 interface Props {
-  title?: string;
-  description?: string;
+  lang: "es" | "en";
 }
 
-const {
-  title = "Sneyder Angulo | Software a la medida para tu negocio",
-  description = "Desarrollo de software a la medida en Barquisimeto. Agenda, pedidos, cobros y reportes en un solo sistema para consultorios, gimnasios y distribuidoras.",
-} = Astro.props;
+const { lang } = Astro.props;
+const { title, description } = { es, en }[lang];
 
 const siteUrl = "https://www.sneyderangulo.com/";
-const ogImage = `${siteUrl}og.jpg`;
+const pageUrl = `${siteUrl}${lang}/`;
+const { ogImage, ogAlt, locale, otherLocale } = {
+  es: {
+    ogImage: `${siteUrl}og.jpg`,
+    ogAlt:
+      "Sneyder Angulo: software a la medida para negocios que ya no caben en un Excel",
+    locale: "es_VE",
+    otherLocale: "en_US",
+  },
+  en: {
+    ogImage: `${siteUrl}og-en.jpg`,
+    ogAlt:
+      "Sneyder Angulo: custom software for businesses that have outgrown a spreadsheet",
+    locale: "en_US",
+    otherLocale: "es_VE",
+  },
+}[lang];
 const isProd = import.meta.env.PROD;
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang={lang} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={siteUrl} />
-    <script is:inline>
-      // The page is prerendered in Spanish. A visitor's own choice wins; after
-      // that, Spanish devices and anyone in Venezuela get Spanish, since phones
-      // configured in English are common there. Everyone else gets English.
-      (function () {
-        var root = document.documentElement;
-        var lang = null;
-        try {
-          lang = localStorage.getItem("portfolio-language");
-        } catch (e) {}
-        if (lang !== "en" && lang !== "es") {
-          var zone = "";
-          try {
-            zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-          } catch (e) {}
-          lang =
-            /^es/i.test(navigator.language) || zone === "America/Caracas"
-              ? "es"
-              : "en";
-        }
-        root.lang = lang;
-        if (lang === "en") {
-          root.classList.add("lang-pending");
-          // Never leave the page blank if the app fails to load.
-          setTimeout(function () {
-            root.classList.remove("lang-pending");
-          }, 3000);
-        }
-      })();
-    </script>
+    <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" hreflang="es" href={`${siteUrl}es/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}en/`} />
+    <link rel="alternate" hreflang="x-default" href={siteUrl} />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Primary Meta Tags -->
@@ -61,21 +50,19 @@ const isProd = import.meta.env.PROD;
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_VE" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={otherLocale} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Sneyder Angulo: software a la medida para negocios que ya no caben en un Excel"
-    />
+    <meta property="og:image:alt" content={ogAlt} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={siteUrl} />
+    <meta property="twitter:url" content={pageUrl} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImage} />

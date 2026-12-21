@@ -1,4 +1,4 @@
-import { LanguageProvider } from "../context/LanguageContext";
+import { LanguageProvider, type Language } from "../context/LanguageContext";
 import { Navbar } from "./layout/Navbar";
 import { Footer } from "./layout/Footer";
 import { Hero } from "./sections/Hero";
@@ -8,13 +8,14 @@ import { About } from "./sections/About";
 import { Contact } from "./sections/Contact";
 
 interface AppProps {
+  language: Language;
   /** Year of the build, so the prerendered footer matches on hydration. */
   buildYear: number;
 }
 
-export function App({ buildYear }: AppProps) {
+export function App({ language, buildYear }: AppProps) {
   return (
-    <LanguageProvider>
+    <LanguageProvider language={language}>
       <div className="min-h-screen bg-black text-white">
         <Navbar />
         <main>
