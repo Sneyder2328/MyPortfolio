@@ -55,6 +55,13 @@ export const es: Record<TranslationKey, string> = {
   "projects.github_repo": "Código Fuente",
   "projects.get_app": "Ver en Google Play",
 
+  // Clinic demo
+  "demo.badge": "Demo interactiva",
+  "demo.title": "Un consultorio completo, para que lo pruebes",
+  "demo.description": "Mueve citas, pide confirmaciones por WhatsApp, atiende a un paciente, cobra y mira los reportes. Los datos son inventados.",
+  "demo.cta": "Probar la demo",
+  "demo.image_alt": "Agenda del día de la demo, con las citas, su estado y los cobros",
+
   // Google Play apps
   "apps.title": "Mis apps y juegos en Google Play",
   "apps.subtitle": "Diseñados, programados y publicados por mí.",

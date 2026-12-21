@@ -1,5 +1,6 @@
 import { projects } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
+import { DemoCard } from "./DemoCard";
 import { PlayApps } from "./PlayApps";
 import { ProjectCard } from "./ProjectCard";
 import { AnimatedContainer } from "../ui/AnimatedContainer";
@@ -22,6 +23,8 @@ export function Projects() {
             {t("projects.subtitle")}
           </p>
         </AnimatedContainer>
+
+        <DemoCard />
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">

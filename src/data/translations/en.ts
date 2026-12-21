@@ -54,6 +54,13 @@ export const en = {
   "projects.github_repo": "Source Code",
   "projects.get_app": "View on Google Play",
 
+  // Clinic demo
+  "demo.badge": "Interactive demo",
+  "demo.title": "A full clinic system you can try",
+  "demo.description": "Move appointments, ask patients to confirm, run a visit, collect a payment and explore the reports. The data is made up.",
+  "demo.cta": "Try the demo",
+  "demo.image_alt": "Daily schedule in the demo, with appointments, their status and payments",
+
   // Google Play apps
   "apps.title": "My apps and games on Google Play",
   "apps.subtitle": "Designed, built and published by me.",

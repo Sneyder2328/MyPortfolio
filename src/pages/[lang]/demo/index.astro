@@ -1,0 +1,48 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { ClinicDemo } from "../../../components/demo/ClinicDemo";
+import "../../../styles/global.css";
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: "es" as const } },
+    { params: { lang: "en" as const } },
+  ];
+}
+
+const { lang } = Astro.params;
+const meta = {
+  es: {
+    title: "Demo: agenda y cobros para consultorios | Sneyder Angulo",
+    description:
+      "Prueba un sistema completo para consultorios: agenda, pacientes, recetas, mensajes, cobros y reportes, con datos inventados.",
+  },
+  en: {
+    title: "Demo: scheduling and payments for clinics | Sneyder Angulo",
+    description:
+      "Try a full clinic system: schedule, patients, prescriptions, messages, billing and reports, with made-up data.",
+  },
+}[lang];
+---
+
+<Layout lang={lang} title={meta.title} description={meta.description} path="demo/">
+  {/* Dates depend on the visitor's clock, so this renders only in the browser. */}
+  <ClinicDemo client:only="react" language={lang}>
+    <div slot="fallback" class="clinic-demo min-h-dvh" role="status">
+      <span class="sr-only">{lang === "es" ? "Cargando la demo" : "Loading the demo"}</span>
+      <div class="h-12 bg-zinc-950"></div>
+      <div class="mx-auto flex max-w-[1500px] animate-pulse">
+        <div class="hidden h-[calc(100dvh-3rem)] w-60 shrink-0 space-y-3 border-r border-ui-line p-5 lg:block">
+          {Array.from({ length: 7 }, () => <div class="h-9 rounded-lg bg-ui-sunken" />)}
+        </div>
+        <div class="flex-1 p-4 pt-20 sm:px-6">
+          <div class="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {Array.from({ length: 4 }, () => <div class="demo-card h-28" />)}
+          </div>
+          <div class="demo-card mb-4 h-64"></div>
+          <div class="demo-card h-72"></div>
+        </div>
+      </div>
+    </div>
+  </ClinicDemo>
+</Layout>
