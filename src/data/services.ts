@@ -50,7 +50,7 @@ export const capabilities: Capability[] = [
       es: "Ventas en línea",
     },
     description: {
-      en: "Catalogs, online stores and order flows that work with how people actually pay here.",
+      en: "Catalogs, online stores and order flows built around the way your customers already buy and pay.",
       es: "Catálogos, tiendas y flujos de pedido que funcionan con las formas de pago que se usan aquí.",
     },
   },
@@ -62,7 +62,7 @@ export const capabilities: Capability[] = [
       es: "Automatización e integraciones",
     },
     description: {
-      en: "Connect what you already use — WhatsApp, payments, spreadsheets, invoicing — so nobody retypes anything.",
+      en: "Connect the tools you already use, like payments, spreadsheets, invoicing and messaging, so nobody types anything twice.",
       es: "Conectar lo que ya usas — WhatsApp, pagos, hojas de cálculo, facturación — para que nadie transcriba nada dos veces.",
     },
   },
@@ -102,11 +102,11 @@ export const processSteps: ProcessStep[] = [
   {
     id: "diagnostico",
     name: {
-      en: "Diagnosis",
+      en: "Free consultation",
       es: "Diagnóstico",
     },
     description: {
-      en: "45 minutes to understand how you work today and where the money is leaking. Free, no commitment.",
+      en: "A 45-minute video call to understand how you work today and where time and money are being lost.",
       es: "45 minutos para entender cómo trabajas hoy y por dónde se está yendo el dinero. Gratis y sin compromiso.",
     },
   },
@@ -161,6 +161,6 @@ export const industries: Localized[] = [
   { en: "Restaurants", es: "Restaurantes" },
   { en: "Transport and tourism", es: "Transporte y turismo" },
   { en: "Real estate", es: "Inmobiliarias" },
-  { en: "Workshops", es: "Talleres" },
+  { en: "Repair shops", es: "Talleres" },
   { en: "Shops and retail", es: "Tiendas y comercios" },
 ];
