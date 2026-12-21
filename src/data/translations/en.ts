@@ -14,7 +14,7 @@ export const en = {
 
   // Hero
   "hero.name": "Sneyder Angulo",
-  "hero.role": "Software developer",
+  "hero.role": "Software engineer",
   "hero.headline":
     "Systems and automations for businesses that have outgrown a spreadsheet",
   "hero.description":
@@ -22,8 +22,8 @@ export const en = {
   "hero.cta": "See my work",
   "hero.contact": "Book a free call",
   "hero.location": "Working remotely from Venezuela (UTC−4)",
-  "hero.proof_apps": "Apps on Google Play",
-  "hero.proof_live": "Projects in production",
+  "hero.proof_years": "10+ years building software",
+  "hero.proof_experience": "Experience with fintech and payroll systems",
   "hero.proof_free": "Free 30-minute consultation",
   "hero.products": "Finve and El Cambio, two products I built that are live today",
   "hero.finve_alt": "Finve in a browser, showing the price chart of a stock",
@@ -61,7 +61,7 @@ export const en = {
   // About
   "about.title": "About Me",
   "about.bio":
-    "I started coding at 14 out of pure curiosity. Since then I've published Android apps on Google Play, built web products from the database to the interface, and worked remotely with product teams in fintech. I care about clean code, but I care more about whether it solves your problem. That's why I build systems shaped around how each business actually operates.",
+    "I started coding at 14 out of pure curiosity. Since then I've published Android apps on Google Play and built web products from the database to the interface. I care about clean code, but I care more about whether it solves your problem, so I build systems shaped around how each business actually operates. I also work on financial systems for international companies and on HR and payroll software, where a mistake costs money. I bring that same care to your business.",
   "about.skills": "Technologies",
   "about.view_cv": "Download CV",
   "about.experience": "Experience",

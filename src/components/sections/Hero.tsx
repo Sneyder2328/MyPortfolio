@@ -6,7 +6,11 @@ import { Button } from "../ui/Button";
 import { SmoothLink } from "../ui/SmoothLink";
 import { HeroProducts } from "./HeroProducts";
 
-const PROOF = ["hero.proof_apps", "hero.proof_live", "hero.proof_free"] as const;
+const PROOF = [
+  "hero.proof_years",
+  "hero.proof_experience",
+  "hero.proof_free",
+] as const;
 
 export function Hero() {
   const { language, t } = useLanguage();

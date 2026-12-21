@@ -23,8 +23,8 @@ export const es: Record<TranslationKey, string> = {
   "hero.cta": "Ver mi trabajo",
   "hero.contact": "Escríbeme por WhatsApp",
   "hero.location": "Barquisimeto, Venezuela — también remoto",
-  "hero.proof_apps": "Apps en Google Play",
-  "hero.proof_live": "Proyectos en producción",
+  "hero.proof_years": "+10 años desarrollando software",
+  "hero.proof_experience": "Experiencia en sistemas financieros y de nómina",
   "hero.proof_free": "Consulta gratis de 30 min",
   "hero.products": "Finve y El Cambio, dos productos que construí y están en línea",
   "hero.finve_alt": "Finve en el navegador, con la gráfica de precio de una acción",
@@ -62,7 +62,7 @@ export const es: Record<TranslationKey, string> = {
   // About
   "about.title": "Sobre Mí",
   "about.bio":
-    "Comencé a programar a los 14 años por pura curiosidad, y rápidamente se convirtió en una pasión de vida. Valoro el buen oficio, el código limpio y el crecimiento continuo, y también doy mucha importancia al valor de negocio detrás del software. Para mí el código tiene sentido cuando resuelve problemas reales para personas reales — por eso hoy construyo sistemas para negocios de Barquisimeto que necesitan software hecho a la forma en que realmente operan.",
+    "Comencé a programar a los 14 años por pura curiosidad, y rápidamente se convirtió en una pasión de vida. Valoro el buen oficio, el código limpio y el crecimiento continuo, y también doy mucha importancia al valor de negocio detrás del software. Para mí el código tiene sentido cuando resuelve problemas reales para personas reales — por eso hoy construyo sistemas para negocios de Barquisimeto que necesitan software hecho a la forma en que realmente operan. También trabajo en sistemas financieros para empresas internacionales y en sistemas de recursos humanos y nómina en Venezuela, donde un error cuesta dinero. Ese mismo cuidado lo llevo a tu negocio.",
   "about.skills": "Tecnologías",
   "about.view_cv": "Descargar CV",
   "about.experience": "Experiencia",
