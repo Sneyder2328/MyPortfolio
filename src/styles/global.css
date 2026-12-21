@@ -52,6 +52,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* English visitors: hide the prerendered Spanish until React swaps the text */
+.lang-pending body {
+  visibility: hidden;
+}
+
 /* Selection */
 ::selection {
   background-color: rgba(255, 255, 255, 0.2);
@@ -137,23 +142,23 @@ body {
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+  animation: fadeInUp 0.6s ease-out both;
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
+  animation: fadeIn 0.5s ease-out both;
 }
 
 .animate-slide-in-left {
-  animation: slideInFromLeft 0.5s ease-out forwards;
+  animation: slideInFromLeft 0.5s ease-out both;
 }
 
 .animate-slide-in-right {
-  animation: slideInFromRight 0.5s ease-out forwards;
+  animation: slideInFromRight 0.5s ease-out both;
 }
 
 .animate-scale-in {
-  animation: scaleIn 0.4s ease-out forwards;
+  animation: scaleIn 0.4s ease-out both;
 }
 
 /* Animation delay utilities */

@@ -43,8 +43,11 @@ export function About() {
             <div className="relative">
               <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-white/10">
                 <img
-                  src="/images/photo.jpg"
+                  src="/images/photo.webp"
                   alt="Sneyder Angulo"
+                  width={640}
+                  height={640}
+                  loading="lazy"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                 />
               </div>

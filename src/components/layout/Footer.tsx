@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Mail } from "lucide-react";
 import { Github, Linkedin, Twitter } from "../ui/SocialIcons";
 import { useLanguage } from "../../context/LanguageContext";
@@ -30,9 +31,11 @@ const SOCIAL_LINKS = [
   },
 ];
 
-export function Footer() {
+export function Footer({ buildYear }: { buildYear: number }) {
   const { t } = useLanguage();
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(buildYear);
+
+  useEffect(() => setCurrentYear(new Date().getFullYear()), []);
 
   return (
     <footer className="border-t border-white/5 bg-black">

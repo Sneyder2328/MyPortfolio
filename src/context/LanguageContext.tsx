@@ -23,41 +23,23 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
 );
 
 const STORAGE_KEY = "portfolio-language";
-const DEFAULT_LANGUAGE: Language = "en";
-
-/**
- * Venezuela is the target market, so a visitor there gets Spanish even on a
- * device configured in English — imported phones and technical users are
- * common enough that browser language alone misses real prospects.
- */
-function detectLanguage(): Language {
-  if (navigator.language.toLowerCase().startsWith("es")) return "es";
-
-  try {
-    if (Intl.DateTimeFormat().resolvedOptions().timeZone === "America/Caracas") {
-      return "es";
-    }
-  } catch {
-    // Intl unavailable: fall through to the default.
-  }
-
-  return DEFAULT_LANGUAGE;
-}
+/** Must match the language of the prerendered HTML, or hydration fails. */
+const DEFAULT_LANGUAGE: Language = "es";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(DEFAULT_LANGUAGE);
-  const [isHydrated, setIsHydrated] = useState(false);
 
+  // The inline script in Layout.astro already resolved the visitor's language.
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
-    // A choice the visitor made themselves always wins over detection.
-    const resolved: Language =
-      stored === "en" || stored === "es" ? stored : detectLanguage();
-
-    setLanguageState(resolved);
-    document.documentElement.lang = resolved;
-    setIsHydrated(true);
+    setLanguageState(document.documentElement.lang === "en" ? "en" : "es");
   }, []);
+
+  // Reveal the page once the text on screen is in the resolved language.
+  useEffect(() => {
+    if (document.documentElement.lang === language) {
+      document.documentElement.classList.remove("lang-pending");
+    }
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -68,11 +50,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const t = (key: TranslationKey): string => {
     return translations[language][key] || key;
   };
-
-  // Prevent hydration mismatch by not rendering until we've read from localStorage
-  if (!isHydrated) {
-    return null;
-  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

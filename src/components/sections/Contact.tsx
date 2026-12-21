@@ -10,7 +10,11 @@ import { Github, Linkedin, Twitter } from "../ui/SocialIcons";
 import { clsx } from "clsx";
 import { useLanguage } from "../../context/LanguageContext";
 import { trackEvent } from "../../utils/analytics";
-import { whatsappLink } from "../../data/contact";
+import {
+  PHONE_DISPLAY,
+  WHATSAPP_NUMBER,
+  whatsappLink,
+} from "../../data/contact";
 import { Button } from "../ui/Button";
 import { AnimatedContainer } from "../ui/AnimatedContainer";
 
@@ -20,7 +24,7 @@ const contactChannels = (language: "en" | "es") => [
     icon: MessageCircle,
     analyticsId: "whatsapp",
     label: "WhatsApp",
-    value: "+58 412 555 1727",
+    value: PHONE_DISPLAY,
     href: whatsappLink(language),
   },
   {
@@ -34,8 +38,8 @@ const contactChannels = (language: "en" | "es") => [
     icon: Phone,
     analyticsId: "phone",
     label: "contact.info.phone",
-    value: "+58 414 555 1727",
-    href: "tel:+584145551727",
+    value: PHONE_DISPLAY,
+    href: `tel:+${WHATSAPP_NUMBER}`,
   },
   {
     icon: Send,

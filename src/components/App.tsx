@@ -7,7 +7,12 @@ import { Projects } from "./sections/Projects";
 import { About } from "./sections/About";
 import { Contact } from "./sections/Contact";
 
-export function App() {
+interface AppProps {
+  /** Year of the build, so the prerendered footer matches on hydration. */
+  buildYear: number;
+}
+
+export function App({ buildYear }: AppProps) {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-black text-white">
@@ -19,7 +24,7 @@ export function App() {
           <About />
           <Contact />
         </main>
-        <Footer />
+        <Footer buildYear={buildYear} />
       </div>
     </LanguageProvider>
   );

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { clsx } from "clsx";
 import { useOnScreen } from "../../hooks/useOnScreen";
 
@@ -38,6 +38,14 @@ export function AnimatedContainer({
 }: AnimatedContainerProps) {
   const ref = useRef<HTMLElement>(null);
   const isVisible = useOnScreen(ref, { threshold });
+  // Prerendered content starts visible; only what is still below the fold is
+  // hidden for the scroll animation, so nothing on screen waits for JavaScript.
+  const [isArmed, setIsArmed] = useState(false);
+
+  useLayoutEffect(() => {
+    const top = ref.current?.getBoundingClientRect().top ?? 0;
+    if (top > window.innerHeight) setIsArmed(true);
+  }, []);
 
   const animationClasses: Record<AnimationType, string> = {
     "fade-in-up": "animate-fade-in-up",
@@ -62,8 +70,8 @@ export function AnimatedContainer({
     <Component
       ref={ref as RefObject<never>}
       className={clsx(
-        "opacity-0",
-        isVisible && animationClasses[animation],
+        isArmed && "opacity-0",
+        isArmed && isVisible && animationClasses[animation],
         delayClasses[delay],
         className
       )}
