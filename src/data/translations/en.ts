@@ -50,13 +50,14 @@ export const en = {
   "projects.subtitle":
     "Client projects and products of my own, designed, built and shipped to production.",
   "projects.client_badge": "Client",
-  "projects.see_live": "Live Demo",
+  "projects.see_live": "Visit site",
   "projects.github_repo": "Source Code",
-  "projects.get_app": "Get App",
-  "projects.view_all_apps": "View all my apps on Google Play",
-  "projects.view_all": "View All Projects",
-  "projects.read_more": "Read more",
-  "projects.show_less": "Show less",
+  "projects.get_app": "View on Google Play",
+
+  // Google Play apps
+  "apps.title": "My apps and games on Google Play",
+  "apps.subtitle": "Designed, built and published by me.",
+  "apps.view_all": "View all on Google Play",
 
   // About
   "about.title": "About Me",

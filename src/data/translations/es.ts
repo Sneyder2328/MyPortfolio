@@ -51,13 +51,14 @@ export const es: Record<TranslationKey, string> = {
   "projects.subtitle":
     "Proyectos de clientes y productos propios: diseñados, construidos y puestos en producción.",
   "projects.client_badge": "Cliente",
-  "projects.see_live": "Ver Demo",
+  "projects.see_live": "Ver en línea",
   "projects.github_repo": "Código Fuente",
-  "projects.get_app": "Obtener App",
-  "projects.view_all_apps": "Ver todas mis apps en Google Play",
-  "projects.view_all": "Ver Todos los Proyectos",
-  "projects.read_more": "Leer más",
-  "projects.show_less": "Mostrar menos",
+  "projects.get_app": "Ver en Google Play",
+
+  // Google Play apps
+  "apps.title": "Mis apps y juegos en Google Play",
+  "apps.subtitle": "Diseñados, programados y publicados por mí.",
+  "apps.view_all": "Ver todas en Google Play",
 
   // About
   "about.title": "Sobre Mí",

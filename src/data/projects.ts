@@ -8,41 +8,40 @@ export interface Project {
   };
   tags: string[];
   image: string;
-  website?: string;
+  website: string;
   githubRepo?: string;
   googlePlay?: string;
-  category: "web" | "android";
-  /** Built for a paying client. Surfaces a badge and sorts the project first. */
+  /** Built for a paying client. Surfaces a badge. */
   clientWork?: boolean;
 }
 
+/** A short selection, in display order. Smaller apps go in apps.ts. */
 export const projects: Project[] = [
+  {
+    id: "las-lobas-tours",
+    title: "Las Lobas Tours",
+    date: "2025",
+    description: {
+      en: "Website for a tour transportation company in Venezuela. It presents their services, customer testimonials and videos, and takes booking requests through WhatsApp.",
+      es: "Página web para una empresa de transporte turístico. Presenta sus servicios, testimonios de clientes y videos, y recibe las solicitudes de reserva por WhatsApp.",
+    },
+    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
+    image: "/images/screenshot_las_lobas_tours.webp",
+    website: "https://laslobastours.com/",
+    clientWork: true,
+  },
   {
     id: "finve",
     title: "Finve",
     date: "2026",
     description: {
-      en: "Web app for investors to track their holdings, follow market movements and see their whole portfolio in one place.",
-      es: "Aplicación web de seguimiento de inversiones y portafolio que permite a los usuarios monitorear sus activos, seguir los movimientos del mercado y mantener el control de sus inversiones desde una interfaz limpia y responsiva.",
+      en: "Web and Android app for investors to track their holdings, follow market movements and see their whole portfolio in one place.",
+      es: "Aplicación web y Android para inversionistas: siguen el mercado, registran sus operaciones y ven todo su portafolio en un solo lugar.",
     },
     tags: ["TypeScript", "React", "NestJS", "PostgreSQL"],
     image: "/images/screenshot_finve.webp",
     website: "https://www.finve.net/",
-    category: "web",
-  },
-  {
-    id: "bcv-rates",
-    title: "El Cambio",
-    date: "2026",
-    description: {
-      en: "Currency converter with the official exchange rates published by Venezuela's central bank, including their history.",
-      es: "Aplicación web para convertir divisas y mostrar las tasas de cambio del Bolívar venezolano desde el Banco Central de Venezuela. Construida con tecnologías web modernas para información de divisas en tiempo real.",
-    },
-    tags: ["TypeScript", "React", "Node.js", "PostgreSQL", "Tailwind"],
-    image: "/images/screenshot_bcv_rates.webp",
-    website: "https://cambio.sneyderangulo.com/",
-    githubRepo: "https://github.com/Sneyder2328/bcv-rates",
-    category: "web",
+    googlePlay: "https://play.google.com/store/apps/details?id=net.finve.app",
   },
   {
     id: "cuadralo-app",
@@ -50,115 +49,23 @@ export const projects: Project[] = [
     date: "2026",
     description: {
       en: "Marketplace that connects groups who need private transportation with verified providers. It covers provider onboarding, vehicle management and quotes, plus an admin panel to run the operation.",
-      es: "MVP de marketplace de transporte que conecta clientes que necesitan transporte grupal privado con proveedores verificados. Construido como monorepo con app web de clientes/proveedores, backoffice administrativo, API y reglas de dominio compartidas para onboarding, gestión de vehículos y flujos de cotizaciones.",
+      es: "Plataforma que conecta a grupos que necesitan transporte privado con proveedores verificados. Incluye registro de proveedores, vehículos, cotizaciones y un panel para administrar la operación.",
     },
-    tags: [
-      "TypeScript",
-      "React",
-      "NestJS",
-      "tRPC",
-      "Prisma",
-      "PostgreSQL",
-      "Firebase",
-    ],
+    tags: ["TypeScript", "React", "NestJS", "PostgreSQL", "Firebase"],
     image: "/images/screenshot_cuadralo.webp",
     website: "https://cuadralo.app/",
-    category: "web",
   },
   {
-    id: "hello-cosmos",
-    title: "Hello Cosmos!",
-    date: "2025",
+    id: "bcv-rates",
+    title: "El Cambio",
+    date: "2026",
     description: {
-      en: "Learning app where children practice math and reading. Each child has their own profile and difficulty level, exercises come back at the right time to be remembered, and parents stay in control.",
-      es: "Aplicación web educativa full-stack para que los niños practiquen matemáticas y lectoescritura. Incluye soporte multi-perfil, dificultad personalizable, repetición espaciada (SM-2), texto a voz y controles parentales.",
+      en: "Currency converter with the official exchange rates published by Venezuela's central bank, including their history.",
+      es: "Convertidor de bolívares, dólares y euros con las tasas oficiales del Banco Central de Venezuela y su histórico.",
     },
-    tags: ["React", "TypeScript", "NestJS", "PostgreSQL", "Tailwind"],
-    image: "/images/screenshot_hello_cosmos.webp",
-    website: "https://cosmos.sneyderangulo.com/",
-    category: "web",
-  },
-  {
-    id: "portfolio",
-    title: "Portfolio Website",
-    date: "2025",
-    description: {
-      en: "This website. Fast, responsive and fully available in English and Spanish.",
-      es: "Sitio web de portafolio moderno que muestra proyectos y habilidades. Construido con el framework Astro incluyendo soporte multidioma (inglés/español), diseño responsivo, animaciones fluidas y rendimiento optimizado.",
-    },
-    tags: ["React", "TypeScript", "Astro", "Tailwind"],
-    image: "/images/screenshot_portfolio.webp",
-    website: "/",
-    githubRepo: "https://github.com/Sneyder2328/MyPortfolio",
-    category: "web",
-  },
-  {
-    id: "las-lobas-tours",
-    title: "Las Lobas Tours",
-    date: "2025",
-    description: {
-      en: "Website for a tour transportation company in Venezuela. It presents their services, customer testimonials and videos, and takes booking requests through WhatsApp.",
-      es: "Landing page responsiva para una empresa de transporte turístico venezolana. Construida con Next.js 15 (App Router), React 19, TypeScript y Tailwind CSS 4. Incluye tarjetas de servicios animadas, testimonios de clientes, embeds de TikTok, integración con Google Maps y funcionalidad de reservas por WhatsApp.",
-    },
-    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
-    image: "/images/screenshot_las_lobas_tours.webp",
-    website: "https://laslobastours.com/",
-    category: "web",
-    clientWork: true,
-  },
-  {
-    id: "la-social-network",
-    title: "LaSocialNetwork",
-    date: "2020",
-    description: {
-      en: "Social network built from scratch, with posts, comments, likes, profiles and real-time chat.",
-      es: "App Web SPA construida desde cero que cubre todas las funcionales básicas de una red social, incluyendo así la publicación de posts, comentarios, likes, dislikes, perfiles, mensajería instantánea, etc.",
-    },
-    tags: ["React", "Node.js", "Express", "Socket.io"],
-    image: "/images/lsn1.jpg",
-    website: "https://sneyder-lsn.netlify.app/",
-    githubRepo: "https://github.com/Sneyder2328/LaSocialNetwork",
-    category: "web",
-  },
-  {
-    id: "funding-rates",
-    title: "Funding Rates for Binance",
-    date: "2021",
-    description: {
-      en: "Android app that shows funding rates from Binance Futures. A server collects the data every 8 hours and keeps it ready for the app.",
-      es: "App Android que permite visualizar la data correspondiente a las tasas de financiación de la plataforma de Binance Futures.",
-    },
-    tags: ["Kotlin", "MVVM", "Firebase", "Node.js", "Express"],
-    image: "/images/frapp1.jpg",
-    githubRepo: "https://github.com/Sneyder2328/FundingRatesForBinanceApp",
-    category: "android",
-  },
-  {
-    id: "crypto-tracker",
-    title: "CryptoTracker",
-    date: "2018",
-    description: {
-      en: "Android app, with its own server, to follow cryptocurrency prices, set price alerts and manage a portfolio.",
-      es: "App Android y servidor web que recopila información sobre las criptomonedas. Permite establecer alertas de precio y el manejo de portafolio.",
-    },
-    tags: ["Kotlin", "MVVM", "FCM", "Room", "Retrofit"],
-    image: "/images/cryptotracker1.webp",
-    githubRepo: "https://github.com/Sneyder2328/CryptoTracker",
-    category: "android",
-  },
-  {
-    id: "us-constitution",
-    title: "US Constitution App",
-    date: "2016",
-    description: {
-      en: "The United States Constitution in a native Android app that is easy to read and navigate.",
-      es: "Versión digital de la Constitución de EEUU amigable al usuario e interactiva, construida de forma nativa para Android.",
-    },
-    tags: ["Java", "Android", "Web Scrapper"],
-    image: "/images/screenshot_us_constitution.png",
-    googlePlay:
-      "https://play.google.com/store/apps/details?id=com.twismart.usconstitution",
-    category: "android",
+    tags: ["TypeScript", "React", "Node.js", "PostgreSQL"],
+    image: "/images/screenshot_bcv_rates.webp",
+    website: "https://cambio.sneyderangulo.com/",
+    githubRepo: "https://github.com/Sneyder2328/bcv-rates",
   },
 ];
-

@@ -1,15 +1,8 @@
-import { Smartphone } from "lucide-react";
 import { projects } from "../../data/projects";
 import { useLanguage } from "../../context/LanguageContext";
+import { PlayApps } from "./PlayApps";
 import { ProjectCard } from "./ProjectCard";
 import { AnimatedContainer } from "../ui/AnimatedContainer";
-import { Button } from "../ui/Button";
-
-/** Client work leads the grid; everything else keeps its authored order. */
-const orderedProjects = [
-  ...projects.filter((project) => project.clientWork),
-  ...projects.filter((project) => !project.clientWork),
-];
 
 export function Projects() {
   const { t } = useLanguage();
@@ -28,25 +21,16 @@ export function Projects() {
           <p className="text-lg text-white/50 max-w-xl mx-auto">
             {t("projects.subtitle")}
           </p>
-          <Button
-            href="https://play.google.com/store/apps/dev?id=6965930742256767055"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            size="sm"
-            className="mt-6 min-h-11 text-balance"
-          >
-            <Smartphone size={16} className="shrink-0" aria-hidden="true" />
-            {t("projects.view_all_apps")}
-          </Button>
         </AnimatedContainer>
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {orderedProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
+
+        <PlayApps />
       </div>
     </section>
   );
