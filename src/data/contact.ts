@@ -16,3 +16,15 @@ export function whatsappLink(language: "en" | "es", topic?: string) {
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+const BOOKING_URL = "https://calendly.com/sneyder2328/30min";
+
+/**
+ * Where the main call to action leads: remote clients pick a time on the
+ * calendar, while businesses in Venezuela start the conversation on WhatsApp.
+ */
+export function primaryContact(language: "en" | "es") {
+  return language === "en"
+    ? ({ channel: "calendar", href: BOOKING_URL } as const)
+    : ({ channel: "whatsapp", href: whatsappLink(language) } as const);
+}

@@ -1,12 +1,15 @@
-import { ChevronDown, MapPin, MessageCircle } from "lucide-react";
+import { CalendarDays, ChevronDown, MapPin, MessageCircle } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { trackEvent } from "../../utils/analytics";
-import { whatsappLink } from "../../data/contact";
+import { primaryContact } from "../../data/contact";
 import { Button } from "../ui/Button";
 import { SmoothLink } from "../ui/SmoothLink";
 
 export function Hero() {
   const { language, t } = useLanguage();
+  const contact = primaryContact(language);
+  const ContactIcon =
+    contact.channel === "calendar" ? CalendarDays : MessageCircle;
 
   return (
     <section
@@ -49,12 +52,12 @@ export function Hero() {
           <Button
             variant="secondary"
             size="lg"
-            href={whatsappLink(language)}
+            href={contact.href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("hero_whatsapp")}
+            onClick={() => trackEvent(`hero_${contact.channel}`)}
           >
-            <MessageCircle size={20} />
+            <ContactIcon size={20} />
             {t("hero.contact")}
           </Button>
         </div>

@@ -5,6 +5,7 @@ import {
   Workflow,
   Bot,
   Globe,
+  CalendarDays,
   MessageCircle,
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
@@ -15,7 +16,7 @@ import {
   industries,
   type Capability,
 } from "../../data/services";
-import { whatsappLink } from "../../data/contact";
+import { primaryContact } from "../../data/contact";
 import { Button } from "../ui/Button";
 import { AnimatedContainer } from "../ui/AnimatedContainer";
 
@@ -32,6 +33,9 @@ const DELAYS = [0, 100, 200, 300, 400, 500] as const;
 
 export function Services() {
   const { language, t } = useLanguage();
+  const contact = primaryContact(language);
+  const ContactIcon =
+    contact.channel === "calendar" ? CalendarDays : MessageCircle;
 
   return (
     <section id="services" className="relative py-24 md:py-32">
@@ -147,12 +151,14 @@ export function Services() {
               <Button
                 variant="primary"
                 size="md"
-                href={whatsappLink(language)}
+                href={contact.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent("services_diagnosis_cta")}
+                onClick={() => trackEvent("services_diagnosis_cta", {
+                    channel: contact.channel,
+                  })}
               >
-                <MessageCircle size={18} />
+                <ContactIcon size={18} />
                 {t("services.diagnosis_cta")}
               </Button>
             </div>

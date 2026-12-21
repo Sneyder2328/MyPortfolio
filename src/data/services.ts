@@ -106,8 +106,8 @@ export const processSteps: ProcessStep[] = [
       es: "Diagnóstico",
     },
     description: {
-      en: "A 45-minute video call to understand how you work today and where time and money are being lost.",
-      es: "45 minutos para entender cómo trabajas hoy y por dónde se está yendo el dinero. Gratis y sin compromiso.",
+      en: "A 30-minute video call to understand how you work today and where time and money are being lost.",
+      es: "30 minutos para entender cómo trabajas hoy y por dónde se está yendo el dinero. Gratis y sin compromiso.",
     },
   },
   {

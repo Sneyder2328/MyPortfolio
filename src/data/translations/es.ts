@@ -36,7 +36,7 @@ export const es: Record<TranslationKey, string> = {
     "¿No estás seguro de necesitar algo a la medida? Te lo digo en la primera llamada. Si una herramienta que ya existe te resuelve el problema, te ayudo a montarla y listo.",
   "services.diagnosis_label": "Diagnóstico gratis",
   "services.diagnosis_body":
-    "45 minutos para entender cómo trabajas hoy. Después te mando por escrito qué está perdiendo tu negocio y qué haría yo al respecto, en orden de prioridad. Sin compromiso.",
+    "30 minutos para entender cómo trabajas hoy. Después te mando por escrito qué está perdiendo tu negocio y qué haría yo al respecto, en orden de prioridad. Sin compromiso.",
   "services.diagnosis_cta": "Agendar el diagnóstico",
 
   // Projects
@@ -65,7 +65,7 @@ export const es: Record<TranslationKey, string> = {
   "contact.title": "Hablemos",
   "contact.subtitle": "Diagnóstico gratis, sin compromiso",
   "contact.description":
-    "Cuéntame cómo manejas hoy tus citas, pedidos o cobros. Te respondo en menos de 24 horas y agendamos 45 minutos para revisarlo juntos.",
+    "Cuéntame cómo manejas hoy tus citas, pedidos o cobros. Te respondo en menos de 24 horas y agendamos 30 minutos para revisarlo juntos.",
   "contact.form.name": "Nombre",
   "contact.form.email": "Correo electrónico",
   "contact.form.message": "¿A qué se dedica tu negocio y qué te está quitando tiempo?",

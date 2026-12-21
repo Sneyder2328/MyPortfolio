@@ -19,7 +19,7 @@ export const en = {
   "hero.description":
     "If your team still runs on spreadsheets, paper or the same messages typed over and over, I can build you something better.",
   "hero.cta": "See what I build",
-  "hero.contact": "Write me on WhatsApp",
+  "hero.contact": "Book a free call",
   "hero.location": "Working remotely from Venezuela (UTC−4)",
 
   // Services
@@ -35,7 +35,7 @@ export const en = {
     "Not sure you need something custom? I'll tell you on the first call. If a tool that already exists solves your problem, I'll help you set it up and that's that.",
   "services.diagnosis_label": "Free consultation",
   "services.diagnosis_body":
-    "A 45-minute video call to understand how you work today. Afterwards I send you a written summary of what is costing you time or money and what I would do about it, in order of priority. No commitment.",
+    "A 30-minute video call to understand how you work today. Afterwards I send you a written summary of what is costing you time or money and what I would do about it, in order of priority. No commitment.",
   "services.diagnosis_cta": "Book a free call",
 
   // Projects
@@ -62,7 +62,7 @@ export const en = {
 
   // Contact
   "contact.title": "Let's talk",
-  "contact.subtitle": "Free 45-minute consultation, no commitment",
+  "contact.subtitle": "Free 30-minute consultation, no commitment",
   "contact.description":
     "Tell me how you handle appointments, orders or payments today. I reply within 24 hours and we set up a video call to go through it together. My working day overlaps with business hours in the US and Canada, and with afternoons in Europe.",
   "contact.form.name": "Name",
