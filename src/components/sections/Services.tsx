@@ -64,7 +64,7 @@ export function Services() {
                 className="flex flex-col gap-4 p-6 bg-zinc-950 border border-white/5 rounded-2xl hover:border-white/10 transition-colors duration-300"
               >
                 <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center">
-                  <Icon size={20} className="text-white/70" aria-hidden="true" />
+                  <Icon size={20} className="text-brand" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-semibold">
                   {capability.name[language]}
@@ -92,7 +92,7 @@ export function Services() {
               delay={DELAYS[index % DELAYS.length]}
               className="flex flex-col gap-3 pt-6 border-t border-white/10"
             >
-              <span className="text-sm font-mono text-white/40 tabular-nums">
+              <span className="text-sm font-mono text-brand tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h4 className="text-lg font-semibold">{step.name[language]}</h4>

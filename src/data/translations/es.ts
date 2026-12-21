@@ -16,12 +16,19 @@ export const es: Record<TranslationKey, string> = {
   // Hero
   "hero.name": "Sneyder Angulo",
   "hero.role": "Desarrollador de software",
-  "hero.headline": "Software a la medida para negocios que ya no caben en un Excel",
+  "hero.headline":
+    "Sistemas y automatizaciones para negocios que ya no caben en un Excel",
   "hero.description":
-    "Si hoy lo resuelves a mano, en un cuaderno o repitiendo lo mismo por WhatsApp, se puede construir algo mejor.",
-  "hero.cta": "Ver qué construyo",
+    "Construyo un sistema que se adapta a tu negocio y te ahorra tiempo y dinero. Con precio razonable y avances desde la primera semana.",
+  "hero.cta": "Ver mi trabajo",
   "hero.contact": "Escríbeme por WhatsApp",
   "hero.location": "Barquisimeto, Venezuela — también remoto",
+  "hero.proof_apps": "Apps en Google Play",
+  "hero.proof_live": "Proyectos en producción",
+  "hero.proof_free": "Consulta gratis de 30 min",
+  "hero.products": "Finve y El Cambio, dos productos que construí y están en línea",
+  "hero.finve_alt": "Finve en el navegador, con la gráfica de precio de una acción",
+  "hero.cambio_alt": "El Cambio en un teléfono, con el convertidor de bolívares",
 
   // Services
   "services.title": "Qué construyo",

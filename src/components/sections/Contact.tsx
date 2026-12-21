@@ -170,7 +170,7 @@ export function Contact() {
                   }
                 >
                   <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center">
-                    <item.icon size={20} className="text-white/70" />
+                    <item.icon size={20} className="text-brand" />
                   </div>
                   <div>
                     <p className="text-sm text-white/50">

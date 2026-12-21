@@ -15,12 +15,19 @@ export const en = {
   // Hero
   "hero.name": "Sneyder Angulo",
   "hero.role": "Software developer",
-  "hero.headline": "Custom software for businesses that have outgrown a spreadsheet",
+  "hero.headline":
+    "Systems and automations for businesses that have outgrown a spreadsheet",
   "hero.description":
-    "If your team still runs on spreadsheets, paper or the same messages typed over and over, I can build you something better.",
-  "hero.cta": "See what I build",
+    "I build a system that adapts to your business and saves you time and money. Fair pricing, and progress you can see from the first week.",
+  "hero.cta": "See my work",
   "hero.contact": "Book a free call",
   "hero.location": "Working remotely from Venezuela (UTC−4)",
+  "hero.proof_apps": "Apps on Google Play",
+  "hero.proof_live": "Projects in production",
+  "hero.proof_free": "Free 30-minute consultation",
+  "hero.products": "Finve and El Cambio, two products I built that are live today",
+  "hero.finve_alt": "Finve in a browser, showing the price chart of a stock",
+  "hero.cambio_alt": "El Cambio on a phone, showing the currency converter",
 
   // Services
   "services.title": "What I build",

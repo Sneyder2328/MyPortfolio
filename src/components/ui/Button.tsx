@@ -36,8 +36,8 @@ export function Button({
 
   const variants = {
     primary: clsx(
-      "bg-white text-black",
-      "hover:bg-white/90 hover:scale-[1.02]",
+      "bg-brand text-black",
+      "hover:bg-brand-hover hover:scale-[1.02]",
       "active:scale-[0.98]"
     ),
     secondary: clsx(
