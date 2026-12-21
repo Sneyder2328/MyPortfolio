@@ -4,11 +4,12 @@ export const es: Record<TranslationKey, string> = {
   // Meta
   title: "Sneyder Angulo | Software a la medida para tu negocio",
   description:
-    "Desarrollo de software a la medida para consultorios, gimnasios y distribuidoras en Barquisimeto. Agenda, pedidos, cobros y reportes en un solo sistema.",
+    "Software a la medida para negocios y MVP para startups en Venezuela. Sistemas de gestión, aplicaciones web y móviles, de la idea al lanzamiento.",
 
   // Navigation
   "nav.home": "Inicio",
   "nav.services": "Servicios",
+  "nav.startups": "Startups",
   "nav.projects": "Trabajo",
   "nav.about": "Sobre mí",
   "nav.contact": "Contacto",
@@ -23,6 +24,8 @@ export const es: Record<TranslationKey, string> = {
   "hero.cta": "Ver mi trabajo",
   "hero.contact": "Escríbeme por WhatsApp",
   "hero.location": "Barquisimeto, Venezuela — también remoto",
+  "hero.startups": "¿Estás lanzando una startup?",
+  "hero.startups_link": "Te construyo el MVP",
   "hero.proof_years": "+10 años desarrollando software",
   "hero.proof_experience": "Experiencia en sistemas financieros y de nómina",
   "hero.proof_free": "Consulta gratis de 30 min",
@@ -35,7 +38,7 @@ export const es: Record<TranslationKey, string> = {
   "services.subtitle":
     "Desde una landing hasta el sistema que mueve toda tu operación.",
   "services.process_title": "Cómo trabajo",
-  "services.audience_title": "Algunos de los negocios con los que trabajo",
+  "services.audience_title": "Negocios a los que puedo ayudar",
   "services.audience_note":
     "¿No ves tu rubro aquí? Conversemos igual — en el fondo, el problema suele ser el mismo.",
   "services.honest_label": "Una respuesta honesta",
@@ -46,11 +49,19 @@ export const es: Record<TranslationKey, string> = {
     "30 minutos para entender cómo trabajas hoy. Después te mando por escrito qué está perdiendo tu negocio y qué haría yo al respecto, en orden de prioridad. Sin compromiso.",
   "services.diagnosis_cta": "Agendar el diagnóstico",
 
+  // Startups
+  "startups.label": "Para emprendedores",
+  "startups.title": "De la idea a un MVP que ya puedes mostrar",
+  "startups.subtitle":
+    "Construyo el producto completo y tú te concentras en conseguir usuarios. Ves avances desde la primera semana.",
+  "startups.after_title": "Después del lanzamiento, tú decides cómo seguimos",
+  "startups.cta": "Cuéntame tu idea",
+  "startups.example": "Mira Finve, un producto que construí",
+
   // Projects
   "projects.title": "Trabajo reciente",
   "projects.subtitle":
-    "Proyectos de clientes y productos propios: diseñados, construidos y puestos en producción.",
-  "projects.client_badge": "Cliente",
+    "Productos propios que diseñé, construí y puse en producción.",
   "projects.see_live": "Ver en línea",
   "projects.github_repo": "Código Fuente",
   "projects.get_app": "Ver en Google Play",
@@ -80,10 +91,10 @@ export const es: Record<TranslationKey, string> = {
   "contact.title": "Hablemos",
   "contact.subtitle": "Diagnóstico gratis, sin compromiso",
   "contact.description":
-    "Cuéntame cómo manejas hoy tus citas, pedidos o cobros. Te respondo en menos de 24 horas y agendamos 30 minutos para revisarlo juntos.",
+    "Cuéntame cómo manejas hoy tu negocio o qué producto quieres lanzar. Te respondo en menos de 24 horas y agendamos 30 minutos para revisarlo juntos.",
   "contact.form.name": "Nombre",
   "contact.form.email": "Correo electrónico",
-  "contact.form.message": "¿A qué se dedica tu negocio y qué te está quitando tiempo?",
+  "contact.form.message": "¿Qué te está quitando tiempo, o qué idea quieres lanzar?",
   "contact.form.send": "Enviar Mensaje",
   "contact.form.sending": "Enviando...",
   "contact.form.success":

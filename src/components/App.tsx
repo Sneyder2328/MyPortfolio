@@ -3,6 +3,7 @@ import { Navbar } from "./layout/Navbar";
 import { Footer } from "./layout/Footer";
 import { Hero } from "./sections/Hero";
 import { Services } from "./sections/Services";
+import { Startups } from "./sections/Startups";
 import { Projects } from "./sections/Projects";
 import { About } from "./sections/About";
 import { Contact } from "./sections/Contact";
@@ -21,6 +22,7 @@ export function App({ language, buildYear }: AppProps) {
         <main>
           <Hero />
           <Services />
+          <Startups />
           <Projects />
           <About />
           <Contact />

@@ -83,6 +83,18 @@ export function Hero() {
             </SmoothLink>
           </div>
 
+          {/* Second audience */}
+          <p className="mb-6 text-white/60 animate-fade-in animation-delay-300">
+            {t("hero.startups")}{" "}
+            <SmoothLink
+              to="startups"
+              className="font-medium text-brand hover:text-brand-hover underline underline-offset-4 transition-colors"
+              onClick={() => trackEvent("hero_startups")}
+            >
+              {t("hero.startups_link")}
+            </SmoothLink>
+          </p>
+
           {/* Proof */}
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60 animate-fade-in animation-delay-300">
             {PROOF.map((key) => (

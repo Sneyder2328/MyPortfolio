@@ -11,25 +11,10 @@ export interface Project {
   website: string;
   githubRepo?: string;
   googlePlay?: string;
-  /** Built for a paying client. Surfaces a badge. */
-  clientWork?: boolean;
 }
 
 /** A short selection, in display order. Smaller apps go in apps.ts. */
 export const projects: Project[] = [
-  {
-    id: "las-lobas-tours",
-    title: "Las Lobas Tours",
-    date: "2025",
-    description: {
-      en: "Website for a tour transportation company in Venezuela. It presents their services, customer testimonials and videos, and takes booking requests through WhatsApp.",
-      es: "Página web para una empresa de transporte turístico. Presenta sus servicios, testimonios de clientes y videos, y recibe las solicitudes de reserva por WhatsApp.",
-    },
-    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
-    image: "/images/screenshot_las_lobas_tours.webp",
-    website: "https://laslobastours.com/",
-    clientWork: true,
-  },
   {
     id: "finve",
     title: "Finve",
@@ -67,5 +52,17 @@ export const projects: Project[] = [
     image: "/images/screenshot_bcv_rates.webp",
     website: "https://cambio.sneyderangulo.com/",
     githubRepo: "https://github.com/Sneyder2328/bcv-rates",
+  },
+  {
+    id: "las-lobas-tours",
+    title: "Las Lobas Tours",
+    date: "2025",
+    description: {
+      en: "Landing page for my own tour transportation business, with services, videos and booking requests through WhatsApp.",
+      es: "Página web de mi propio negocio de transporte turístico, con servicios, videos y solicitudes de reserva por WhatsApp.",
+    },
+    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
+    image: "/images/screenshot_las_lobas_tours.webp",
+    website: "https://laslobastours.com/",
   },
 ];

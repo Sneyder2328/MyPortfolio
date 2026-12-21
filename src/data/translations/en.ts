@@ -3,11 +3,12 @@ export const en = {
   title:
     "Sneyder Angulo | Custom Software for Small Businesses",
   description:
-    "Remote software developer for small businesses in the US, Canada and Europe. Scheduling, orders, inventory, payments and reports in one system built for you.",
+    "Remote software developer for small businesses and startups in the US, Canada and Europe. Custom systems, web and mobile apps, and MVPs from idea to launch.",
 
   // Navigation
   "nav.home": "Home",
   "nav.services": "Services",
+  "nav.startups": "Startups",
   "nav.projects": "Work",
   "nav.about": "About",
   "nav.contact": "Contact",
@@ -22,6 +23,8 @@ export const en = {
   "hero.cta": "See my work",
   "hero.contact": "Book a free call",
   "hero.location": "Working remotely from Venezuela (UTC−4)",
+  "hero.startups": "Launching a startup?",
+  "hero.startups_link": "I'll build your MVP",
   "hero.proof_years": "10+ years building software",
   "hero.proof_experience": "Experience with fintech and payroll systems",
   "hero.proof_free": "Free 30-minute consultation",
@@ -45,11 +48,19 @@ export const en = {
     "A 30-minute video call to understand how you work today. Afterwards I send you a written summary of what is costing you time or money and what I would do about it, in order of priority. No commitment.",
   "services.diagnosis_cta": "Book a free call",
 
+  // Startups
+  "startups.label": "For founders",
+  "startups.title": "From an idea to an MVP you can show",
+  "startups.subtitle":
+    "I build the whole product while you focus on finding users. You see progress from the first week.",
+  "startups.after_title": "After launch, you choose how we continue",
+  "startups.cta": "Tell me your idea",
+  "startups.example": "See Finve, a product I built",
+
   // Projects
   "projects.title": "Recent work",
   "projects.subtitle":
-    "Client projects and products of my own, designed, built and shipped to production.",
-  "projects.client_badge": "Client",
+    "Products of my own that I designed, built and shipped to production.",
   "projects.see_live": "Visit site",
   "projects.github_repo": "Source Code",
   "projects.get_app": "View on Google Play",
@@ -79,10 +90,10 @@ export const en = {
   "contact.title": "Let's talk",
   "contact.subtitle": "Free 30-minute consultation, no commitment",
   "contact.description":
-    "Tell me how you handle appointments, orders or payments today. I reply within 24 hours and we set up a video call to go through it together. My working day overlaps with business hours in the US and Canada, and with afternoons in Europe.",
+    "Tell me how you run your business today, or what product you want to launch. I reply within 24 hours and we set up a video call to go through it together. My working day overlaps with business hours in the US and Canada, and with afternoons in Europe.",
   "contact.form.name": "Name",
   "contact.form.email": "Email",
-  "contact.form.message": "What does your business do, and what is costing you time?",
+  "contact.form.message": "What is costing you time, or what idea do you want to launch?",
   "contact.form.send": "Send Message",
   "contact.form.sending": "Sending...",
   "contact.form.success":
