@@ -1,6 +1,13 @@
-<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" fill="#0a0e14" />
-  <path d="M 8 6 L 24 6 L 24 10 L 12 10 L 12 14 L 24 14 L 24 26 L 8 26 L 8 22 L 20 22 L 20 18 L 8 18 L 8 6 Z" fill="#00c2c7" />
-  <rect x="20" y="8" width="4" height="4" fill="#ffffff" />
-  <rect x="8" y="20" width="4" height="4" fill="#ffffff" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="76 80 360 360">
+  <rect x="76" y="80" width="360" height="360" fill="#050505" />
+  <g fill="#fff">
+    <path d="M253 212 220 230C215 218 202 212 184 212 169 212 159 217 159 225
+      C159 233 173 235 193 239 224 245 254 251 254 287
+      C254 319 226 343 185 343 143 343 114 327 108 294L145 282
+      C151 296 165 304 183 304 197 304 206 299 206 292
+      C206 282 190 280 171 276 143 271 114 263 114 227
+      C114 197 143 178 185 178 220 178 244 191 253 212Z" />
+    <path fill-rule="evenodd" d="M248 340 313 183H335L403 340H378L360 294H289L272 340Z
+      M297 273H351L324 210Z" />
+  </g>
 </svg>
