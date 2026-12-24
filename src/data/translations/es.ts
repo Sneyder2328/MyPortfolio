@@ -29,9 +29,9 @@ export const es: Record<TranslationKey, string> = {
   "hero.proof_years": "+10 años desarrollando software",
   "hero.proof_experience": "Experiencia en sistemas financieros y de nómina",
   "hero.proof_free": "Consulta gratis de 30 min",
-  "hero.products": "Finve y El Cambio, dos productos que construí y están en línea",
+  "hero.products": "Finve y Aprende con Cosmos, dos productos que construí y están en línea",
   "hero.finve_alt": "Finve en el navegador, con la gráfica de precio de una acción",
-  "hero.cambio_alt": "El Cambio en un teléfono, con el convertidor de bolívares",
+  "hero.cosmos_alt": "Aprende con Cosmos en un teléfono, con la misión del día para niños",
 
   // Services
   "services.title": "Qué construyo",

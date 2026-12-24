@@ -28,9 +28,9 @@ export const en = {
   "hero.proof_years": "10+ years building software",
   "hero.proof_experience": "Experience with fintech and payroll systems",
   "hero.proof_free": "Free 30-minute consultation",
-  "hero.products": "Finve and El Cambio, two products I built that are live today",
+  "hero.products": "Finve and Learn with Cosmos, two products I built that are live today",
   "hero.finve_alt": "Finve in a browser, showing the price chart of a stock",
-  "hero.cambio_alt": "El Cambio on a phone, showing the currency converter",
+  "hero.cosmos_alt": "Learn with Cosmos on a phone, showing the daily mission for kids",
 
   // Services
   "services.title": "What I build",

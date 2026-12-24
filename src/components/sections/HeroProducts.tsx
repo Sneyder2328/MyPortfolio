@@ -1,6 +1,6 @@
 import { useLanguage } from "../../context/LanguageContext";
 
-/** Real screens of two live products: Finve in a browser, El Cambio on a phone. */
+/** Real screens of two live products: Finve in a browser, Aprende con Cosmos on a phone. */
 export function HeroProducts() {
   const { t } = useLanguage();
 
@@ -35,10 +35,10 @@ export function HeroProducts() {
         {/* Phone */}
         <div className="absolute right-0 bottom-0 w-[27%] rounded-[1.1rem] sm:rounded-[1.6rem] overflow-hidden border-[3px] sm:border-[5px] border-zinc-700 bg-black shadow-2xl shadow-black">
           <img
-            src="/images/hero_el_cambio.webp"
-            alt={t("hero.cambio_alt")}
+            src="/images/hero_aprende_con_cosmos.webp"
+            alt={t("hero.cosmos_alt")}
             width={460}
-            height={957}
+            height={882}
             className="block w-full h-auto"
           />
         </div>
