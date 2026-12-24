@@ -12,6 +12,10 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const { language, t } = useLanguage();
+  const title =
+    typeof project.title === "string"
+      ? project.title
+      : project.title[language];
   const delays = [0, 100] as const;
   const delay = delays[index % delays.length];
 
@@ -24,7 +28,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <div className="relative aspect-video overflow-hidden">
         <img
           src={project.image}
-          alt={project.title}
+          alt={title}
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
@@ -36,7 +40,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Header */}
         <div className="flex items-start justify-between gap-4 mb-4">
           <h3 className="text-xl font-semibold text-white group-hover:text-white/90 transition-colors">
-            {project.title}
+            {title}
           </h3>
           <span className="flex items-center gap-1.5 text-sm text-white/40 shrink-0">
             <Calendar size={14} />
@@ -71,7 +75,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             onClick={() =>
               trackEvent("project_live_demo", {
                 projectId: project.id,
-                projectTitle: project.title,
+                projectTitle: title,
               })
             }
           >
@@ -87,7 +91,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               onClick={() =>
                 trackEvent("project_get_app", {
                   projectId: project.id,
-                  projectTitle: project.title,
+                  projectTitle: title,
                 })
               }
             >
@@ -104,7 +108,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               onClick={() =>
                 trackEvent("project_source_code", {
                   projectId: project.id,
-                  projectTitle: project.title,
+                  projectTitle: title,
                 })
               }
             >

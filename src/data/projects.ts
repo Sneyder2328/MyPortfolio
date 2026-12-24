@@ -1,6 +1,7 @@
 export interface Project {
   id: string;
-  title: string;
+  /** Some products have another name in each language */
+  title: string | { en: string; es: string };
   date: string;
   description: {
     en: string;
@@ -41,17 +42,16 @@ export const projects: Project[] = [
     website: "https://cuadralo.app/",
   },
   {
-    id: "bcv-rates",
-    title: "El Cambio",
+    id: "aprende-con-cosmos",
+    title: { en: "Learn with Cosmos", es: "Aprende con Cosmos" },
     date: "2026",
     description: {
-      en: "Currency converter with the official exchange rates published by Venezuela's central bank, including their history.",
-      es: "Convertidor de bolívares, dólares y euros con las tasas oficiales del Banco Central de Venezuela y su histórico.",
+      en: "Learning platform for kids aged 3 to 12. A short mission every day with math, reading, English, science and geography, and a profile for each child.",
+      es: "Plataforma educativa para niños de 3 a 12 años. Una misión corta cada día con matemáticas, lectura, inglés, ciencias y geografía, y un perfil para cada hijo.",
     },
-    tags: ["TypeScript", "React", "Node.js", "PostgreSQL"],
-    image: "/images/screenshot_bcv_rates.webp",
-    website: "https://cambio.sneyderangulo.com/",
-    githubRepo: "https://github.com/Sneyder2328/bcv-rates",
+    tags: ["TypeScript", "React", "React Native", "NestJS", "PostgreSQL"],
+    image: "/images/screenshot_aprende_con_cosmos.webp",
+    website: "https://cosmos.sneyderangulo.com/",
   },
   {
     id: "las-lobas-tours",
