@@ -11,6 +11,10 @@ export const PLAY_DEVELOPER_URL =
   "https://play.google.com/store/apps/dev?id=6965930742256767055";
 
 export const playApps: PlayApp[] = [
+  {
+    id: "granjacriolla",
+    name: { en: "Granja Criolla", es: "Granja Criolla" },
+  },
   { id: "frontline1917", name: { en: "Frontline 1917", es: "Frontline 1917" } },
   {
     id: "spidersolitaire",
