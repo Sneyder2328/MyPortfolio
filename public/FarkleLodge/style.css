@@ -1,0 +1,45 @@
+* {box-sizing:border-box}
+:root {font:100%/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#153631;background:#faf6ec}
+body,p,h1,h2 {margin:0}
+a {text-decoration-thickness:.08em;text-underline-offset:.22em;color:#126151;font-weight:600}
+a:focus-visible,summary:focus-visible {outline:3px solid #c5752d;outline-offset:5px}
+a:hover,summary:hover {text-decoration:underline}
+.skip {position:absolute;top:-100vh;z-index:1;background:#faf6ec;padding:.6em}
+.skip:focus {top:0}
+.wrap {max-width:49rem;margin:auto;padding-inline:clamp(1.2rem,5vw,3rem);overflow-wrap:anywhere}
+header {color:#fff3d8;border-bottom:4px solid #e7b276}
+header {background-color:#103e38;background-image:linear-gradient(90deg,#0c322f 12%,#133d36db 52%,#10372d25),url(lodge.webp);background-size:cover;background-position:center 52%}
+nav,.bar,.brand {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+nav,.bar {justify-content:space-between}
+nav {padding-block:1.15rem clamp(2.5rem,7vw,4.4rem)}
+header a {text-decoration:none;color:inherit}
+.brand {font:700 1.21rem Georgia,serif}
+.brand img {border-radius:22%}
+.language {padding:.55rem 1.1rem;background:#143634ed;border:1px solid #edc18b85;border-radius:2rem}
+header p {color:#ffcc8b;font-weight:600;letter-spacing:.035em}
+h1,h2 {font-family:Georgia,serif;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+h1 {font-size:clamp(2.25rem,7vw,3.8rem);padding-block:.6rem 2.1rem;color:#fffbf2}
+h2 {font-size:1.6rem;margin-block:2rem .65rem}
+main {padding-bottom:3rem;font-size:1.06rem}
+.bar {padding-block:1rem 1.3rem;color:#4d625b;font-size:.92rem;border-bottom:1px solid #d2cdc0}
+details {border-bottom:1px solid #d2cdc0;padding-block:1.1rem}
+summary {cursor:pointer;font-size:1.12rem;font-weight:650}
+summary::marker {color:#96601c}
+details p {margin-block:.8rem .3rem}
+footer {margin-top:2rem;border-top:2px solid #9c6c36}
+footer p {margin-block:.5rem 1.4rem;font-size:.97rem}
+ul {padding-left:1.25rem}
+li {padding-block:.4rem}
+@media(max-width:38rem){
+    header {background-image:linear-gradient(#12393261,#0f362fec 80%),url(lodge.webp)}
+    .brand {font-size:1rem}
+    .language {padding:.55rem .78rem}
+    h1 {font-size:2.4rem}
+}
+@media print{
+    header {background:none;color:#16342c}
+    header p,h1 {color:inherit}
+    details > * {display:block}
+    nav,.skip {display:none}
+    h2 {break-after:avoid}
+}
